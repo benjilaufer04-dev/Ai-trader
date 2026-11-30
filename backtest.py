@@ -120,7 +120,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
             dq = ctx[ctx["day"] == day]
             q = prep_day(dq.drop(columns="day"), cfg) if len(dq) > 30 else None
         # align by minute-of-session
-        open_pos, cooldown = {}, {}
+        open_pos, cooldown, losses = {}, {}, {}
+        max_losses = cfg.get("max_losses_per_symbol", 0)   # 0 = off (live default)
         for m in range(session_len):
             # 1) manage open positions on this bar
             for s in list(open_pos):
@@ -157,6 +158,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
                                    **t.get("ctx", {})})
                     del open_pos[s]
                     cooldown[s] = m + cfg["cooldown_min"]
+                    if trades[-1]["pnl"] < 0:
+                        losses[s] = losses.get(s, 0) + 1
             # 2) entries: signal on the bar that closed at minute m-1 -> buy this bar's open
             if (m - 1 < cfg["skip_open_min"] or m > session_len - cfg["no_new_before_close_min"]
                     or m > cfg["entry_window_min"]
@@ -165,6 +168,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
             cands = []
             for s, p in prepped.items():
                 if s in open_pos or cooldown.get(s, -1) > m:
+                    continue
+                if max_losses and losses.get(s, 0) >= max_losses:
                     continue
                 idx = np.searchsorted(p["minute"], m - 1)
                 if idx >= len(p["minute"]) - 1 or p["minute"][idx] != m - 1 or p["score"][idx] <= 0:
@@ -381,6 +386,8 @@ def older_ok(new_old, cur_old):
 # the current settings on TRAIN, TEST and the OLDER days, with TEST PF >= 1.3 (see rule_check_passes).
 RULE_CHECKS = [
     ("skip the first 30 min (entries from 9:30+30m; lessons: first-30m entries lose)", {"skip_open_min": 30}),
+    ("no re-entry in a symbol after a loss in it that day (live 11-30: TQQQ lost 3x in a row)",
+     {"max_losses_per_symbol": 1}),
 ]
 
 

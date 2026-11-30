@@ -172,3 +172,19 @@ def test_skip_open_min_blocks_early_entries():
     assert any(t["entry_min"] < 41 for t in all_t), "fixture should have early entries"
     late = backtest.simulate(bars, days, dict(base, skip_open_min=40))
     assert late and all(t["entry_min"] >= 41 for t in late)
+
+
+def test_max_losses_per_symbol_stops_reentry_after_a_loss():
+    import backtest
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=10, seed=1)
+    base = backtest.with_params(dict(backtest.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    capped = backtest.simulate(bars, days, dict(base, max_losses_per_symbol=1))
+    assert capped
+    seen = {}
+    for t in capped:                     # trades are appended in time order per day
+        k = (t["day"], t["symbol"])
+        assert not seen.get(k), "entered again after a loss in the same symbol that day"
+        if t["pnl"] < 0:
+            seen[k] = True
+    free = backtest.simulate(bars, days, base)
+    assert len(free) >= len(capped)
