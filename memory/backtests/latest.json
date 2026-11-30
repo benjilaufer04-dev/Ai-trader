@@ -473,6 +473,64 @@
     }
    },
    "passes": false
+  },
+  {
+   "name": "no re-entry in a symbol after a loss in it that day (live 11-30: TQQQ lost 3x in a row)",
+   "change": {
+    "max_losses_per_symbol": 1
+   },
+   "train": {
+    "trades": 96,
+    "pnl": 1152.0,
+    "win_rate": 0.26,
+    "profit_factor": 1.05,
+    "max_drawdown": -7291.0,
+    "avg_win": 916.0,
+    "avg_loss": -306.0,
+    "per_day": 29.0,
+    "green_days": "13/40",
+    "exits": {
+     "momentum": 65,
+     "eod": 14,
+     "stop": 13,
+     "target": 4
+    }
+   },
+   "test": {
+    "trades": 35,
+    "pnl": 3568.0,
+    "win_rate": 0.257,
+    "profit_factor": 1.4,
+    "max_drawdown": -2324.0,
+    "avg_win": 1399.0,
+    "avg_loss": -347.0,
+    "per_day": 178.0,
+    "green_days": "8/20",
+    "exits": {
+     "stop": 15,
+     "momentum": 15,
+     "target": 4,
+     "eod": 1
+    }
+   },
+   "older": {
+    "trades": 112,
+    "pnl": 3239.0,
+    "win_rate": 0.277,
+    "profit_factor": 1.12,
+    "max_drawdown": -6728.0,
+    "avg_win": 1000.0,
+    "avg_loss": -343.0,
+    "per_day": 54.0,
+    "green_days": "19/60",
+    "exits": {
+     "momentum": 66,
+     "stop": 24,
+     "eod": 17,
+     "target": 5
+    }
+   },
+   "passes": false
   }
  ],
  "tuned": {
