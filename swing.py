@@ -35,10 +35,12 @@ CFG = {
     "max_days": int(os.getenv("SWING_MAX_DAYS", 5)),
     "decide_min_before_close": float(os.getenv("SWING_DECIDE_MIN", 5)),
     "too_late_min": float(os.getenv("SWING_TOO_LATE_MIN", 2)),
-    "max_wait_min": float(os.getenv("SWING_MAX_WAIT_MIN", 75)),
+    # GitHub starts scheduled runs 50-110 min late, so runs are scheduled early and wait up to this long
+    "max_wait_min": float(os.getenv("SWING_MAX_WAIT_MIN", 170)),
 }
 TRADES = os.path.join(os.getenv("MEMORY_DIR", "memory"), "swing_trades.jsonl")
 STATE = os.path.join(os.getenv("MEMORY_DIR", "memory"), "swing_state.json")
+DECIDED = os.path.join(os.getenv("MEMORY_DIR", "memory"), "swing_decided.txt")   # date of the last decision
 
 
 # ---------- pure logic (tested in test_swing.py) ----------
@@ -152,6 +154,10 @@ class Swing:
             log.info("Market closed - nothing to do.")
             return
         to_close = (clock.next_close - clock.timestamp).total_seconds() / 60
+        day = clock.next_close.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        if not now_mode and self.decided_day() == day:
+            log.info("Already decided today (%s) by an earlier run - nothing to do.", day)
+            return
         plan = 0.0 if now_mode else minutes_plan(to_close)
         if plan == "skip":
             log.info("%.0f min to the close - not this run (the other scheduled run handles today).", to_close)
@@ -231,6 +237,15 @@ class Swing:
                          (fill / entry - 1) * 100, days)
         if not self.dry:
             self.save()
+            with open(DECIDED, "w") as f:
+                f.write(day + "\n")
+
+    @staticmethod
+    def decided_day():
+        try:
+            return open(DECIDED).read().strip()
+        except OSError:
+            return ""
 
 
 def main():

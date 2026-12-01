@@ -28,7 +28,8 @@ def test_size_small_and_never_leveraged():
 
 
 def test_timing_plan():
-    assert sw.minutes_plan(95) == "skip"                    # the other (DST) scheduled run handles today
+    assert sw.minutes_plan(95) == 90                        # early run waits (GitHub starts runs late)
+    assert sw.minutes_plan(200) == "skip"                   # too early: a later scheduled run handles today
     assert sw.minutes_plan(1) == "late"
     assert sw.minutes_plan(35) == 30
     assert sw.minutes_plan(4) == 0
@@ -66,6 +67,7 @@ class FakeTrading:
 def _swing(monkeypatch, tmp_path, trading, last_price, state=None):
     monkeypatch.setattr(sw, "TRADES", str(tmp_path / "s.jsonl"))
     monkeypatch.setattr(sw, "STATE", str(tmp_path / "state.json"))
+    monkeypatch.setattr(sw, "DECIDED", str(tmp_path / "decided.txt"))
     if state:
         (tmp_path / "state.json").write_text(json.dumps(state))
     monkeypatch.setattr(sw.time, "sleep", lambda *_: None)
@@ -99,6 +101,18 @@ def test_sells_after_bounce(monkeypatch, tmp_path):
     row = json.loads((tmp_path / "s.jsonl").read_text().splitlines()[-1])
     assert row["side"] == "sell" and row["pnl"] == round((305 - 291) * 33, 2)
     assert json.loads((tmp_path / "state.json").read_text()) == {}
+
+
+def test_decides_only_once_per_day(monkeypatch, tmp_path):
+    # several scheduled runs per day (GitHub starts them late): the 2nd one must not trade again
+    t = FakeTrading()
+    b = _swing(monkeypatch, tmp_path, t, last_price=291.0)     # IBS 0.05 -> buy
+    b.run(now_mode=False)
+    assert len(t.orders) == 2                                    # buy + stop
+    t.positions = [NS(symbol="SMH", qty="34", avg_entry_price="291.0")]
+    b2 = _swing(monkeypatch, tmp_path, t, last_price=309.0, state=b.state)   # bounced: would sell
+    b2.run(now_mode=False)
+    assert len(t.orders) == 2                                    # no same-day sell
 
 
 def test_refuses_live_money(monkeypatch):
