@@ -14,33 +14,33 @@
    "breakeven_r": 1.0
   },
   "train": {
-   "trades": 60,
-   "pnl": 1008.0,
-   "win_rate": 0.367,
-   "profit_factor": 1.08,
-   "max_drawdown": -4530.0,
-   "avg_win": 619.0,
-   "avg_loss": -332.0,
-   "per_day": 25.0,
+   "trades": 58,
+   "pnl": 1475.0,
+   "win_rate": 0.362,
+   "profit_factor": 1.12,
+   "max_drawdown": -3511.0,
+   "avg_win": 646.0,
+   "avg_loss": -327.0,
+   "per_day": 37.0,
    "green_days": "14/40",
    "exits": {
-    "stop": 29,
-    "eod": 28,
+    "stop": 28,
+    "eod": 27,
     "target": 3
    }
   },
   "test": {
-   "trades": 24,
-   "pnl": 7965.0,
-   "win_rate": 0.542,
-   "profit_factor": 3.68,
+   "trades": 25,
+   "pnl": 8282.0,
+   "win_rate": 0.56,
+   "profit_factor": 3.78,
    "max_drawdown": -1012.0,
-   "avg_win": 842.0,
+   "avg_win": 804.0,
    "avg_loss": -271.0,
-   "per_day": 398.0,
-   "green_days": "9/20",
+   "per_day": 414.0,
+   "green_days": "10/20",
    "exits": {
-    "eod": 12,
+    "eod": 13,
     "stop": 7,
     "target": 5
    }
