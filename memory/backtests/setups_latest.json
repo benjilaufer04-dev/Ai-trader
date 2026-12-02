@@ -8,41 +8,41 @@
    "setup": "orb",
    "or_min": 5,
    "orb_stop": "mid",
-   "rr": 3.0,
+   "rr": 1.5,
    "vol_mult": 1.5,
    "filter": 1,
    "breakeven_r": 1.0
   },
   "train": {
-   "trades": 58,
-   "pnl": 1475.0,
-   "win_rate": 0.362,
-   "profit_factor": 1.12,
-   "max_drawdown": -3511.0,
-   "avg_win": 646.0,
-   "avg_loss": -327.0,
-   "per_day": 37.0,
-   "green_days": "14/40",
+   "trades": 60,
+   "pnl": 2013.0,
+   "win_rate": 0.45,
+   "profit_factor": 1.18,
+   "max_drawdown": -2448.0,
+   "avg_win": 499.0,
+   "avg_loss": -347.0,
+   "per_day": 50.0,
+   "green_days": "18/40",
    "exits": {
-    "stop": 28,
-    "eod": 27,
-    "target": 3
+    "stop": 24,
+    "eod": 20,
+    "target": 16
    }
   },
   "test": {
-   "trades": 25,
-   "pnl": 8282.0,
-   "win_rate": 0.56,
-   "profit_factor": 3.78,
+   "trades": 23,
+   "pnl": 4930.0,
+   "win_rate": 0.609,
+   "profit_factor": 2.67,
    "max_drawdown": -1012.0,
-   "avg_win": 804.0,
-   "avg_loss": -271.0,
-   "per_day": 414.0,
+   "avg_win": 563.0,
+   "avg_loss": -327.0,
+   "per_day": 246.0,
    "green_days": "10/20",
    "exits": {
-    "eod": 13,
-    "stop": 7,
-    "target": 5
+    "eod": 10,
+    "target": 8,
+    "stop": 5
    }
   }
  }
