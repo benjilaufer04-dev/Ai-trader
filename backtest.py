@@ -189,6 +189,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
                 feat = {"vol_x": float(p["score"][idx]), "ext": float(p["ext"][idx]),
                         "daymove": float(p["daymove"][idx]), "market": market_state(q, m - 1, s in INVERSE_FUNDS),
                         "weekday": pd.Timestamp(day).day_name()[:3]}
+                if cfg.get("skip_market_mixed") and feat["market"] == "mixed":
+                    continue   # rule check only (needs ctx = QQQ bars); off in live
                 cands.append((p["score"][idx], s, p["o"][idx + 1], feat))
             for score, s, px, feat in sorted(cands, key=lambda x: x[0], reverse=True):
                 if len(open_pos) >= cfg["max_positions"]:
@@ -388,6 +390,8 @@ RULE_CHECKS = [
     ("skip the first 30 min (entries from 9:30+30m; lessons: first-30m entries lose)", {"skip_open_min": 30}),
     ("no re-entry in a symbol after a loss in it that day (live 11-30: TQQQ lost 3x in a row)",
      {"max_losses_per_symbol": 1}),
+    ("skip entries when the market (QQQ) is mixed (lesson AVOID market=mixed, 11-30 and 12-01)",
+     {"skip_market_mixed": 1}),
 ]
 
 
@@ -492,14 +496,15 @@ def main():
         lines += ["## Rule checks (one change vs current; must beat current on TRAIN, TEST and OLDER "
                   f"{older[0]}..{older[-1]}; report only)", ""]
         cur_parts = {"train": res["current"]["train"], "test": res["current"]["test"],
-                     "older": stats(simulate(bars, older, base), older)}
+                     "older": stats(simulate(bars, older, base, ctx=ctx), older)}
         lines.append(f"- CURRENT: TRAIN {_short(cur_parts['train'])} | TEST {_short(cur_parts['test'])} | "
                      f"OLDER {_short(cur_parts['older'])}")
         res["rule_checks"] = []
         for name, change in RULE_CHECKS:
             cfg = dict(base, **change)
-            var = {"train": stats(simulate(bars, train, cfg), train), "test": stats(simulate(bars, test, cfg), test),
-                   "older": stats(simulate(bars, older, cfg), older)}
+            var = {"train": stats(simulate(bars, train, cfg, ctx=ctx), train),
+                   "test": stats(simulate(bars, test, cfg, ctx=ctx), test),
+                   "older": stats(simulate(bars, older, cfg, ctx=ctx), older)}
             ok = rule_check_passes(var, cur_parts)
             res["rule_checks"].append({"name": name, "change": change, **var, "passes": ok})
             lines.append(f"- {name}: TRAIN {_short(var['train'])} | TEST {_short(var['test'])} | "

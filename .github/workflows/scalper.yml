@@ -6,7 +6,8 @@ name: Scalper (big leveraged positions, paper)
 # Everything is closed 10 min before the close - never holds overnight.
 on:
   schedule:
-    - cron: "10 13 * * 1-5"   # run 1
+    - cron: "10 12 * * 1-5"   # run 1 (early: GitHub starts scheduled runs 1-2h late; 12-01/12-02 began 45 min into the entry window)
+    - cron: "10 13 * * 1-5"   # run 1 backup (if the early one started, this queues and stops at once when flat past the window)
     - cron: "50 17 * * 1-5"   # run 2 (waits for run 1 to finish)
   workflow_dispatch:
     inputs:
@@ -58,7 +59,8 @@ jobs:
           DAILY_STOP_PCT: "0.04"  # down 4% on the day -> done for the day
         run: |
           ARGS=""
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "10 13 * * 1-5" ]; then ARGS="--minutes 270"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="--job-limit 340"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "50 17 * * 1-5" ]; then ARGS="--minutes 270 --job-limit 340"; fi
           if [ -n "${{ inputs.minutes }}" ]; then ARGS="--minutes ${{ inputs.minutes }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ "${{ inputs.force_trade }}" = "true" ]; then ARGS="$ARGS --force-trade"; fi

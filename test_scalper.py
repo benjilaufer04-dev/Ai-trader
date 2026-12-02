@@ -174,3 +174,17 @@ def test_session_open_is_930_et_on_normal_and_half_days():
     # on the half day the entry window must still be open 10 min after the open
     since = (datetime(2026, 11, 27, 9, 40, tzinfo=et) - sc.session_open(half)).total_seconds() / 60
     assert not sc.nothing_left_today(0, since)
+
+
+def test_run_stop_at_respects_job_limit():
+    from datetime import datetime, timedelta, timezone
+    import scalper
+    job = datetime(2026, 12, 3, 12, 10, tzinfo=timezone.utc)
+    opened = datetime(2026, 12, 3, 14, 30, tzinfo=timezone.utc)
+    close = datetime(2026, 12, 3, 21, 0, tzinfo=timezone.utc)
+    # early run that waited 140 min for the open: capped at job start + 340 min (17:50), not open + 270
+    assert scalper.run_stop_at(opened, 270, close, job, 340) == job + timedelta(minutes=340)
+    # run that started at the open: the 270-minute limit comes first
+    assert scalper.run_stop_at(opened, 270, close, opened, 340) == opened + timedelta(minutes=270)
+    # no limits -> the close
+    assert scalper.run_stop_at(opened, None, close) == close

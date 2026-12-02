@@ -188,3 +188,15 @@ def test_max_losses_per_symbol_stops_reentry_after_a_loss():
             seen[k] = True
     free = backtest.simulate(bars, days, base)
     assert len(free) >= len(capped)
+
+
+def test_skip_market_mixed_drops_mixed_entries():
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ", "QQQ"], days=10, seed=1)
+    ctx = bars.pop("QQQ")
+    cfg = bt.with_params(dict(bt.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    free = bt.simulate(bars, days, cfg, ctx=ctx)
+    assert any(t["market"] == "mixed" for t in free), "fixture should have mixed-market entries"
+    filt = bt.simulate(bars, days, dict(cfg, skip_market_mixed=1), ctx=ctx)
+    assert filt and all(t["market"] != "mixed" for t in filt)
+    # without QQQ bars the filter has nothing to judge by and changes nothing
+    assert len(bt.simulate(bars, days, dict(cfg, skip_market_mixed=1))) == len(bt.simulate(bars, days, cfg))

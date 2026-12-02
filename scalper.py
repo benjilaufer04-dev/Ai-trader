@@ -388,7 +388,8 @@ class Scalper:
         self.record({"ts": now.isoformat(timespec="seconds"), "symbol": s, "side": "buy", "qty": qty,
                      "entry": fill, "forced": True})
 
-    def run(self, minutes=None, force=False):
+    def run(self, minutes=None, force=False, job_limit=None):
+        job_started = datetime.now(timezone.utc)
         clock = self.t.get_clock()
         while not clock.is_open:
             wait = (clock.next_open - clock.timestamp).total_seconds()
@@ -399,7 +400,7 @@ class Scalper:
             time.sleep(min(wait + 5, 600))
             clock = self.t.get_clock()
         close_at = clock.next_close
-        stop_at = datetime.now(timezone.utc) + timedelta(minutes=minutes) if minutes else close_at
+        stop_at = run_stop_at(datetime.now(timezone.utc), minutes, close_at, job_started, job_limit)
         session_start = session_open(close_at)
         log.info("Scalping %s until %s | position %.1fx equity, max %d at once",
                  ",".join(CFG["symbols"]), min(stop_at, close_at), CFG["position_x"], CFG["max_positions"])
@@ -511,12 +512,23 @@ class Scalper:
                  sum(r["pnl"] for r in exits))
 
 
+def run_stop_at(now, minutes, close_at, job_started=None, job_limit=None):
+    """When this run hands over flat: N minutes after it starts scalping (or the close), but never
+    later than job_limit minutes after the job started - an early run that waited for the open
+    must not hit GitHub's 6h job timeout with a position open (added 2026-12-02, earlier run 1)."""
+    stop_at = now + timedelta(minutes=minutes) if minutes else close_at
+    if job_started is not None and job_limit:
+        stop_at = min(stop_at, job_started + timedelta(minutes=job_limit))
+    return stop_at
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, help="stop after N minutes (GitHub jobs max out at 6h)")
+    ap.add_argument("--job-limit", type=float, help="hand over flat at the latest N minutes after the job started")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force-trade", action="store_true", help="take the best trade available right away")
     args = ap.parse_args()
-    Scalper(dry_run=args.dry_run).run(args.minutes, force=args.force_trade)
+    Scalper(dry_run=args.dry_run).run(args.minutes, force=args.force_trade, job_limit=args.job_limit)
