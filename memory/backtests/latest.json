@@ -589,6 +589,65 @@
     }
    },
    "passes": false
+  },
+  {
+   "name": "drop TSLA (lost on both halves 10 nights running, 11-16..12-03)",
+   "change": {
+    "skip_symbols": [
+     "TSLA"
+    ]
+   },
+   "train": {
+    "trades": 101,
+    "pnl": 11224.0,
+    "win_rate": 0.277,
+    "profit_factor": 1.47,
+    "max_drawdown": -8238.0,
+    "avg_win": 1247.0,
+    "avg_loss": -325.0,
+    "per_day": 281.0,
+    "green_days": "17/40",
+    "exits": {
+     "momentum": 62,
+     "stop": 16,
+     "eod": 15,
+     "target": 8
+    }
+   },
+   "test": {
+    "trades": 23,
+    "pnl": 1968.0,
+    "win_rate": 0.304,
+    "profit_factor": 1.34,
+    "max_drawdown": -2430.0,
+    "avg_win": 1118.0,
+    "avg_loss": -366.0,
+    "per_day": 98.0,
+    "green_days": "6/20",
+    "exits": {
+     "stop": 11,
+     "momentum": 10,
+     "target": 2
+    }
+   },
+   "older": {
+    "trades": 109,
+    "pnl": -2891.0,
+    "win_rate": 0.257,
+    "profit_factor": 0.9,
+    "max_drawdown": -10007.0,
+    "avg_win": 974.0,
+    "avg_loss": -372.0,
+    "per_day": -48.0,
+    "green_days": "18/60",
+    "exits": {
+     "momentum": 65,
+     "stop": 25,
+     "eod": 14,
+     "target": 5
+    }
+   },
+   "passes": false
   }
  ],
  "tuned": {
