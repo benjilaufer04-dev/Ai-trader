@@ -200,3 +200,13 @@ def test_skip_market_mixed_drops_mixed_entries():
     assert filt and all(t["market"] != "mixed" for t in filt)
     # without QQQ bars the filter has nothing to judge by and changes nothing
     assert len(bt.simulate(bars, days, dict(cfg, skip_market_mixed=1))) == len(bt.simulate(bars, days, cfg))
+
+
+def test_skip_symbols_removes_that_symbol_only():
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=10, seed=1)
+    cfg = bt.with_params(dict(bt.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    free = bt.simulate(bars, days, cfg)
+    assert any(t["symbol"] == "TQQQ" for t in free), "fixture should trade TQQQ"
+    filt = bt.simulate(bars, days, dict(cfg, skip_symbols=("TQQQ",)))
+    assert filt and all(t["symbol"] != "TQQQ" for t in filt)
+    assert "skip_symbols" not in bt.sc.CFG   # never on in live

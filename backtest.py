@@ -169,6 +169,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
             for s, p in prepped.items():
                 if s in open_pos or cooldown.get(s, -1) > m:
                     continue
+                if s in cfg.get("skip_symbols", ()):
+                    continue   # rule check only: trade without this symbol; off in live
                 if max_losses and losses.get(s, 0) >= max_losses:
                     continue
                 idx = np.searchsorted(p["minute"], m - 1)
@@ -392,6 +394,7 @@ RULE_CHECKS = [
      {"max_losses_per_symbol": 1}),
     ("skip entries when the market (QQQ) is mixed (lesson AVOID market=mixed, 11-30 and 12-01)",
      {"skip_market_mixed": 1}),
+    ("drop TSLA (lost on both halves 10 nights running, 11-16..12-03)", {"skip_symbols": ("TSLA",)}),
 ]
 
 
