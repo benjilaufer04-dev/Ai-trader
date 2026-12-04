@@ -54,13 +54,13 @@ jobs:
           # a symbol-list experiment is report-only: it must never change the live settings
           if [ -n "${{ inputs.symbols }}" ]; then ADOPT=""; fi
           if [ "${{ inputs.setups }}" = "true" ]; then
-            python setups.py --days ${{ inputs.days || '60' }}
+            python setups.py --days ${{ inputs.days || '60' }} --older 60
           elif [ "${{ inputs.inverse }}" = "true" ]; then
             python backtest.py --days ${{ inputs.days || '30' }} --inverse
           else
             python backtest.py --days ${{ inputs.days || '60' }} --tune --older 60 $ADOPT
             # also re-test the alternative trading styles every night (report only)
-            python setups.py --days ${{ inputs.days || '60' }} || true
+            python setups.py --days ${{ inputs.days || '60' }} --older 60 || true
           fi
       - name: Save results
         if: always()

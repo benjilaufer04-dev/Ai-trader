@@ -164,6 +164,19 @@ def simulate(bars, days, cfg, equity=100_000):
     return trades
 
 
+def split_older(days, n_days, n_older):
+    """-> (older, recent): the first days of the loaded span are OLDER, the last n_days the normal window."""
+    if not n_older or len(days) <= n_days:
+        return [], list(days)
+    return list(days[:-n_days]), list(days[-n_days:])
+
+
+def passes(s_train, s_test, s_old=None):
+    """Profitable on TRAIN and unseen TEST (>= 8 trades) and, if loaded, on the OLDER days too."""
+    ok = s_train["pnl"] > 0 and s_test["pnl"] > 0 and s_test["trades"] >= 8
+    return ok and (s_old is None or s_old["pnl"] > 0)
+
+
 def grid():
     base = {"max_positions": 2, "risk_pct": 0.005, "max_x": 2.0, "last_entry_min": 180}
     for n, st, rr, vm, f, be in itertools.product([5, 15, 30], ["low", "mid"], [1.5, 2.0, 3.0],
@@ -176,8 +189,11 @@ def grid():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=60)
+    ap.add_argument("--older", type=int, default=0,
+                    help="also judge the picks on N OLDER days before the window (never used for picking)")
     a = ap.parse_args()
-    bars, days = bt.load_bars(LONGS + INVERSES + ["QQQ"], a.days)
+    bars, days = bt.load_bars(LONGS + INVERSES + ["QQQ"], a.days + a.older)
+    older, days = split_older(days, a.days, a.older)
     split = int(len(days) * 2 / 3)
     train, test = days[:split], days[split:]
     rows = []
@@ -188,18 +204,25 @@ def main():
     rows.sort(key=lambda r: r[0], reverse=True)
     lines = [f"# Expert setups backtest {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
              f"{len(days)} days {days[0]}..{days[-1]} | train {train[0]}..{train[-1]} | test {test[0]}..{test[-1]}",
-             "Risk 0.5% of the account per trade, max 2x leverage, max 2 trades at once, 0.03% slippage/side.", ""]
+             "Risk 0.5% of the account per trade, max 2x leverage, max 2 trades at once, 0.03% slippage/side."]
+    if older:
+        lines.append(f"OLDER check: {len(older)} days {older[0]}..{older[-1]} (never used for picking; "
+                     "a setup passes only if it makes money on TRAIN, TEST and OLDER)")
+    lines.append("")
     best = {}
     for setup in ("orb", "vwap"):
         lines.append(f"## {setup.upper()}: best 5 on TRAIN, then TEST (unseen)")
         for _, s_train, cfg in [r for r in rows if r[2]["setup"] == setup][:5]:
             s_test = bt.stats(simulate(bars, test, cfg), test)
             keys = {k: v for k, v in cfg.items() if k not in ("max_positions", "risk_pct", "max_x", "last_entry_min")}
-            lines += [json.dumps(keys), f"- TRAIN: {s_train}", f"- TEST : {s_test}", ""]
-            ok = s_train["pnl"] > 0 and s_test["pnl"] > 0 and s_test["trades"] >= 8
-            if ok and setup not in best:
-                best[setup] = {"params": cfg, "train": s_train, "test": s_test}
-    lines += ["## Passed (profitable on BOTH train and unseen test)", json.dumps(best, default=str) if best else "none"]
+            lines += [json.dumps(keys), f"- TRAIN: {s_train}", f"- TEST : {s_test}"]
+            s_old = bt.stats(simulate(bars, older, cfg), older) if older else None
+            if s_old is not None:
+                lines.append(f"- OLDER: {s_old}")
+            lines.append("")
+            if passes(s_train, s_test, s_old) and setup not in best:
+                best[setup] = {"params": cfg, "train": s_train, "test": s_test, "older": s_old}
+    lines += ["## Passed (profitable on train, unseen test" + (" and older days)" if older else ")"), json.dumps(best, default=str) if best else "none"]
     os.makedirs(bt.REPORT_DIR, exist_ok=True)
     open(os.path.join(bt.REPORT_DIR, f"setups_{datetime.now(timezone.utc):%Y-%m-%d_%H%M}.md"), "w").write("\n".join(lines) + "\n")
     json.dump(best, open(os.path.join(bt.REPORT_DIR, "setups_latest.json"), "w"), indent=1, default=str)

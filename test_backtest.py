@@ -210,3 +210,15 @@ def test_skip_symbols_removes_that_symbol_only():
     filt = bt.simulate(bars, days, dict(cfg, skip_symbols=("TQQQ",)))
     assert filt and all(t["symbol"] != "TQQQ" for t in filt)
     assert "skip_symbols" not in bt.sc.CFG   # never on in live
+
+
+def test_setups_older_split_and_gate():
+    import setups
+    days = list(range(10))
+    assert setups.split_older(days, 6, 4) == ([0, 1, 2, 3], [4, 5, 6, 7, 8, 9])
+    assert setups.split_older(days, 6, 0) == ([], days)
+    good = {"pnl": 100.0, "trades": 10}
+    assert setups.passes(good, good)
+    assert setups.passes(good, good, {"pnl": 1.0, "trades": 5})
+    assert not setups.passes(good, good, {"pnl": -1.0, "trades": 5})
+    assert not setups.passes(good, {"pnl": 100.0, "trades": 3})
