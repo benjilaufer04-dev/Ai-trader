@@ -395,6 +395,8 @@ RULE_CHECKS = [
     ("skip entries when the market (QQQ) is mixed (lesson AVOID market=mixed, 11-30 and 12-01)",
      {"skip_market_mixed": 1}),
     ("drop TSLA (lost on both halves 10 nights running, 11-16..12-03)", {"skip_symbols": ("TSLA",)}),
+    ("drop TQQQ (lost on both halves 12-07: TRAIN PF 0.95, TEST PF 0.69; live -$634 on 9 trades)",
+     {"skip_symbols": ("TQQQ",)}),
 ]
 
 
