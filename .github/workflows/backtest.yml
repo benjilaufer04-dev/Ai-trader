@@ -47,7 +47,7 @@ jobs:
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-          SCALP_SYMBOLS: ${{ inputs.symbols || 'TQQQ,SQQQ,SOXL,SOXS,TSLA' }}
+          SCALP_SYMBOLS: ${{ inputs.symbols || 'SQQQ,SOXL,SOXS,TSLA' }}   # = live list (TQQQ dropped 12-07)
         run: |
           ADOPT="--adopt"
           if [ "${{ inputs.adopt }}" = "false" ]; then ADOPT=""; fi

@@ -229,5 +229,10 @@ def test_skip_symbols_drops_tqqq():
     bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=10, seed=1)
     base = backtest.with_params(dict(backtest.sc.CFG), vol_mult=2.0, entry_window_min=999)
     assert any(t["symbol"] == "TQQQ" for t in backtest.simulate(bars, days, base)), "fixture should trade TQQQ"
-    cfg = dict(base, **dict(backtest.RULE_CHECKS)[next(n for n, _ in backtest.RULE_CHECKS if n.startswith("drop TQQQ"))])
+    cfg = dict(base, skip_symbols=("TQQQ",))
     assert all(t["symbol"] != "TQQQ" for t in backtest.simulate(bars, days, cfg))
+
+
+def test_live_symbols_without_tqqq():
+    import scalper
+    assert "TQQQ" not in scalper.CFG["symbols"] or __import__("os").environ.get("SCALP_SYMBOLS")
