@@ -649,6 +649,66 @@
     }
    },
    "passes": false
+  },
+  {
+   "name": "drop TQQQ (lost on both halves 12-07: TRAIN PF 0.95, TEST PF 0.69; live -$634 on 9 trades)",
+   "change": {
+    "skip_symbols": [
+     "TQQQ"
+    ]
+   },
+   "train": {
+    "trades": 81,
+    "pnl": 7431.0,
+    "win_rate": 0.272,
+    "profit_factor": 1.37,
+    "max_drawdown": -6897.0,
+    "avg_win": 1263.0,
+    "avg_loss": -345.0,
+    "per_day": 186.0,
+    "green_days": "14/40",
+    "exits": {
+     "momentum": 49,
+     "stop": 16,
+     "eod": 9,
+     "target": 7
+    }
+   },
+   "test": {
+    "trades": 27,
+    "pnl": 3802.0,
+    "win_rate": 0.259,
+    "profit_factor": 1.69,
+    "max_drawdown": -1630.0,
+    "avg_win": 1334.0,
+    "avg_loss": -277.0,
+    "per_day": 190.0,
+    "green_days": "6/20",
+    "exits": {
+     "momentum": 11,
+     "stop": 9,
+     "eod": 4,
+     "target": 3
+    }
+   },
+   "older": {
+    "trades": 101,
+    "pnl": 272.0,
+    "win_rate": 0.277,
+    "profit_factor": 1.01,
+    "max_drawdown": -6198.0,
+    "avg_win": 879.0,
+    "avg_loss": -333.0,
+    "per_day": 5.0,
+    "green_days": "19/60",
+    "exits": {
+     "momentum": 57,
+     "stop": 27,
+     "eod": 13,
+     "target": 4
+    }
+   },
+   "passes": true
   }
  ],
  "tuned": {
