@@ -135,3 +135,14 @@ def test_scalper_leaves_swing_position_alone(monkeypatch):
     b.trades = {}
     b.adopt_positions()
     assert closed == ["GLD"]
+
+
+def test_scalper_run_starts_swing_if_github_skips_its_schedule():
+    # 12-08/12-09: no scheduled runs fired; a finished scalper run hands over to the swing bot (live paper)
+    wf = open(".github/workflows/scalper.yml").read()
+    assert "actions: write" in wf
+    assert "workflows/swing.yml/dispatches" in wf and "inputs[dry_run]=false" in wf
+    assert "inputs.dry_run != true" in wf          # a dry scalper run never starts a live swing run
+    assert "swing_decided.txt" in wf               # not if swing already decided today
+    assert 'select(.status!="completed")' in wf    # not if a swing run is already waiting
+    assert "PAPER: \"true\"" in open(".github/workflows/swing.yml").read()
