@@ -11,52 +11,52 @@
    "entry_window_min": 120
   },
   "all": {
-   "trades": 107,
-   "pnl": 11457.0,
-   "win_rate": 0.271,
-   "profit_factor": 1.45,
+   "trades": 105,
+   "pnl": 10346.0,
+   "win_rate": 0.257,
+   "profit_factor": 1.41,
    "max_drawdown": -6897.0,
-   "avg_win": 1280.0,
-   "avg_loss": -329.0,
-   "per_day": 191.0,
-   "green_days": "20/60",
+   "avg_win": 1329.0,
+   "avg_loss": -327.0,
+   "per_day": 172.0,
+   "green_days": "19/60",
    "exits": {
     "momentum": 59,
-    "stop": 25,
-    "eod": 13,
+    "stop": 24,
+    "eod": 12,
     "target": 10
    }
   },
   "train": {
-   "trades": 81,
-   "pnl": 7650.0,
-   "win_rate": 0.272,
-   "profit_factor": 1.38,
+   "trades": 80,
+   "pnl": 7369.0,
+   "win_rate": 0.263,
+   "profit_factor": 1.37,
    "max_drawdown": -6897.0,
-   "avg_win": 1263.0,
-   "avg_loss": -341.0,
-   "per_day": 191.0,
+   "avg_win": 1292.0,
+   "avg_loss": -335.0,
+   "per_day": 184.0,
    "green_days": "14/40",
    "exits": {
     "momentum": 48,
     "stop": 16,
-    "eod": 10,
+    "eod": 9,
     "target": 7
    }
   },
   "test": {
-   "trades": 26,
-   "pnl": 3807.0,
-   "win_rate": 0.269,
-   "profit_factor": 1.69,
+   "trades": 25,
+   "pnl": 2977.0,
+   "win_rate": 0.24,
+   "profit_factor": 1.52,
    "max_drawdown": -1630.0,
-   "avg_win": 1334.0,
-   "avg_loss": -291.0,
-   "per_day": 190.0,
-   "green_days": "6/20",
+   "avg_win": 1459.0,
+   "avg_loss": -304.0,
+   "per_day": 149.0,
+   "green_days": "5/20",
    "exits": {
     "momentum": 11,
-    "stop": 9,
+    "stop": 8,
     "target": 3,
     "eod": 3
    }
@@ -65,24 +65,24 @@
    "train": {
     "by_symbol": {
      "SOXL": {
-      "n": 24,
-      "pnl": 4207.0,
-      "pf": 1.72
+      "n": 23,
+      "pnl": 4813.0,
+      "pf": 1.91
      },
      "SOXS": {
-      "n": 19,
-      "pnl": 935.0,
-      "pf": 1.14
+      "n": 18,
+      "pnl": 392.0,
+      "pf": 1.06
      },
      "SQQQ": {
       "n": 24,
-      "pnl": 4697.0,
-      "pf": 1.98
+      "pnl": 4590.0,
+      "pf": 1.96
      },
      "TSLA": {
-      "n": 14,
-      "pnl": -2190.0,
-      "pf": 0.2
+      "n": 15,
+      "pnl": -2426.0,
+      "pf": 0.18
      }
     },
     "by_entry_time": {
@@ -92,14 +92,14 @@
       "pf": 0.46
      },
      "030-059m": {
-      "n": 31,
-      "pnl": 3559.0,
-      "pf": 1.44
+      "n": 28,
+      "pnl": 2930.0,
+      "pf": 1.4
      },
      "060-089m": {
-      "n": 26,
-      "pnl": 215.0,
-      "pf": 1.04
+      "n": 28,
+      "pnl": 563.0,
+      "pf": 1.09
      },
      "090-119m": {
       "n": 19,
@@ -122,13 +122,13 @@
      },
      "SQQQ": {
       "n": 8,
-      "pnl": 2347.0,
-      "pf": 4.77
+      "pnl": 1281.0,
+      "pf": 2.16
      },
      "TSLA": {
-      "n": 10,
-      "pnl": -583.0,
-      "pf": 0.63
+      "n": 9,
+      "pnl": -347.0,
+      "pf": 0.75
      }
     },
     "by_entry_time": {
@@ -143,9 +143,9 @@
       "pf": 11.85
      },
      "060-089m": {
-      "n": 9,
-      "pnl": 685.0,
-      "pf": 1.26
+      "n": 8,
+      "pnl": -145.0,
+      "pf": 0.95
      },
      "090-119m": {
       "n": 6,
@@ -165,20 +165,20 @@
   {
    "feature": "distance above VWAP",
    "bucket": "0.5-1%",
-   "train_n": 25,
-   "train_pf": 1.78,
-   "train_pnl": 3460,
-   "test_n": 11,
-   "test_pf": 2.29,
-   "test_pnl": 1709,
-   "flag": "FAVOR"
+   "train_n": 26,
+   "train_pf": 1.69,
+   "train_pnl": 3223,
+   "test_n": 10,
+   "test_pf": 2.79,
+   "test_pnl": 1946,
+   "flag": ""
   },
   {
    "feature": "distance above VWAP",
    "bucket": "1-2%",
-   "train_n": 30,
-   "train_pf": 1.23,
-   "train_pnl": 2642,
+   "train_n": 29,
+   "train_pf": 1.29,
+   "train_pnl": 3248,
    "test_n": 6,
    "test_pf": 6.89,
    "test_pnl": 4887,
@@ -187,20 +187,20 @@
   {
    "feature": "distance above VWAP",
    "bucket": "<0.5%",
-   "train_n": 26,
-   "train_pf": 1.38,
-   "train_pnl": 1548,
+   "train_n": 25,
+   "train_pf": 1.22,
+   "train_pnl": 898,
    "test_n": 9,
-   "test_pf": 0.17,
-   "test_pnl": -2789,
+   "test_pf": 0.0,
+   "test_pnl": -3856,
    "flag": ""
   },
   {
    "feature": "entry time",
    "bucket": "30-60m",
-   "train_n": 31,
-   "train_pf": 1.44,
-   "train_pnl": 3559,
+   "train_n": 28,
+   "train_pf": 1.4,
+   "train_pnl": 2930,
    "test_n": 8,
    "test_pf": 11.85,
    "test_pnl": 2779,
@@ -209,12 +209,12 @@
   {
    "feature": "entry time",
    "bucket": "60-120m",
-   "train_n": 45,
-   "train_pf": 1.63,
-   "train_pnl": 5727,
-   "test_n": 15,
-   "test_pf": 1.66,
-   "test_pnl": 2498,
+   "train_n": 47,
+   "train_pf": 1.65,
+   "train_pnl": 6075,
+   "test_n": 14,
+   "test_pf": 1.41,
+   "test_pnl": 1669,
    "flag": ""
   },
   {
@@ -254,33 +254,33 @@
    "feature": "market (QQQ)",
    "bucket": "mixed",
    "train_n": 19,
-   "train_pf": 0.44,
-   "train_pnl": -2950,
+   "train_pf": 0.63,
+   "train_pnl": -1758,
    "test_n": 10,
-   "test_pf": 1.94,
-   "test_pnl": 1614,
+   "test_pf": 1.25,
+   "test_pnl": 547,
    "flag": ""
   },
   {
    "feature": "market (QQQ)",
    "bucket": "with",
-   "train_n": 53,
-   "train_pf": 1.7,
-   "train_pnl": 9276,
-   "test_n": 13,
-   "test_pf": 3.4,
-   "test_pnl": 4239,
+   "train_n": 52,
+   "train_pf": 1.58,
+   "train_pnl": 7803,
+   "test_n": 12,
+   "test_pf": 3.93,
+   "test_pnl": 4476,
    "flag": ""
   },
   {
    "feature": "move since the open",
    "bucket": "0-2%",
-   "train_n": 43,
-   "train_pf": 1.67,
-   "train_pnl": 6385,
-   "test_n": 11,
-   "test_pf": 3.28,
-   "test_pnl": 2110,
+   "train_n": 41,
+   "train_pf": 1.6,
+   "train_pnl": 5519,
+   "test_n": 10,
+   "test_pf": 4.41,
+   "test_pnl": 2346,
    "flag": ""
   },
   {
@@ -308,12 +308,12 @@
   {
    "feature": "move since the open",
    "bucket": "down",
-   "train_n": 23,
-   "train_pf": 0.97,
-   "train_pnl": -163,
+   "train_n": 24,
+   "train_pf": 1.09,
+   "train_pnl": 422,
    "test_n": 11,
-   "test_pf": 1.13,
-   "test_pnl": 394,
+   "test_pf": 0.8,
+   "test_pnl": -673,
    "flag": ""
   },
   {
@@ -330,23 +330,23 @@
   {
    "feature": "signal volume",
    "bucket": "5x+",
-   "train_n": 6,
-   "train_pf": 2.34,
-   "train_pnl": 1366,
-   "test_n": 3,
+   "train_n": 7,
+   "train_pf": 1.9,
+   "train_pnl": 1130,
+   "test_n": 2,
    "test_pf": 0.0,
-   "test_pnl": -309,
+   "test_pnl": -72,
    "flag": ""
   },
   {
    "feature": "signal volume",
    "bucket": "<3x",
-   "train_n": 58,
-   "train_pf": 0.99,
-   "train_pnl": -221,
+   "train_n": 56,
+   "train_pf": 0.98,
+   "train_pnl": -265,
    "test_n": 17,
-   "test_pf": 3.09,
-   "test_pnl": 6316,
+   "test_pf": 2.5,
+   "test_pnl": 5250,
    "flag": ""
   },
   {
@@ -385,12 +385,12 @@
   {
    "feature": "weekday",
    "bucket": "Tue",
-   "train_n": 16,
-   "train_pf": 0.73,
-   "train_pnl": -832,
-   "test_n": 8,
-   "test_pf": 1.23,
-   "test_pnl": 547,
+   "train_n": 15,
+   "train_pf": 0.58,
+   "train_pnl": -1113,
+   "test_n": 6,
+   "test_pf": 1.09,
+   "test_pnl": 198,
    "flag": ""
   },
   {
@@ -399,9 +399,9 @@
    "train_n": 18,
    "train_pf": 1.96,
    "train_pnl": 4204,
-   "test_n": 5,
-   "test_pf": 0.46,
-   "test_pnl": -752,
+   "test_n": 6,
+   "test_pf": 0.35,
+   "test_pnl": -1233,
    "flag": ""
   }
  ],
@@ -412,53 +412,53 @@
     "skip_open_min": 30
    },
    "train": {
-    "trades": 77,
-    "pnl": 10669.0,
-    "win_rate": 0.286,
+    "trades": 76,
+    "pnl": 10388.0,
+    "win_rate": 0.276,
     "profit_factor": 1.62,
     "max_drawdown": -6082.0,
-    "avg_win": 1263.0,
-    "avg_loss": -311.0,
-    "per_day": 267.0,
+    "avg_win": 1292.0,
+    "avg_loss": -305.0,
+    "per_day": 260.0,
     "green_days": "14/40",
     "exits": {
      "momentum": 47,
      "stop": 13,
-     "eod": 10,
+     "eod": 9,
      "target": 7
     }
    },
    "test": {
-    "trades": 23,
-    "pnl": 5139.0,
-    "win_rate": 0.304,
-    "profit_factor": 2.22,
+    "trades": 22,
+    "pnl": 4309.0,
+    "win_rate": 0.273,
+    "profit_factor": 1.97,
     "max_drawdown": -1630.0,
-    "avg_win": 1334.0,
-    "avg_loss": -262.0,
-    "per_day": 257.0,
-    "green_days": "6/20",
+    "avg_win": 1459.0,
+    "avg_loss": -278.0,
+    "per_day": 215.0,
+    "green_days": "5/20",
     "exits": {
      "momentum": 10,
-     "stop": 7,
+     "stop": 6,
      "target": 3,
      "eod": 3
     }
    },
    "older": {
-    "trades": 95,
-    "pnl": -4100.0,
-    "win_rate": 0.253,
-    "profit_factor": 0.83,
+    "trades": 97,
+    "pnl": -3456.0,
+    "win_rate": 0.268,
+    "profit_factor": 0.86,
     "max_drawdown": -10538.0,
-    "avg_win": 841.0,
-    "avg_loss": -342.0,
-    "per_day": -68.0,
-    "green_days": "16/60",
+    "avg_win": 823.0,
+    "avg_loss": -350.0,
+    "per_day": -58.0,
+    "green_days": "17/60",
     "exits": {
-     "momentum": 54,
+     "momentum": 55,
      "stop": 25,
-     "eod": 13,
+     "eod": 14,
      "target": 3
     }
    },
@@ -470,53 +470,53 @@
     "max_losses_per_symbol": 1
    },
    "train": {
-    "trades": 75,
-    "pnl": 5297.0,
-    "win_rate": 0.267,
-    "profit_factor": 1.29,
+    "trades": 74,
+    "pnl": 5016.0,
+    "win_rate": 0.257,
+    "profit_factor": 1.28,
     "max_drawdown": -6210.0,
-    "avg_win": 1186.0,
-    "avg_loss": -335.0,
-    "per_day": 132.0,
+    "avg_win": 1214.0,
+    "avg_loss": -328.0,
+    "per_day": 125.0,
     "green_days": "13/40",
     "exits": {
      "momentum": 45,
      "stop": 15,
-     "eod": 9,
+     "eod": 8,
      "target": 6
     }
    },
    "test": {
-    "trades": 25,
-    "pnl": 3847.0,
-    "win_rate": 0.28,
-    "profit_factor": 1.7,
+    "trades": 24,
+    "pnl": 3017.0,
+    "win_rate": 0.25,
+    "profit_factor": 1.53,
     "max_drawdown": -1630.0,
-    "avg_win": 1334.0,
-    "avg_loss": -305.0,
-    "per_day": 192.0,
-    "green_days": "6/20",
+    "avg_win": 1459.0,
+    "avg_loss": -319.0,
+    "per_day": 151.0,
+    "green_days": "5/20",
     "exits": {
      "momentum": 10,
-     "stop": 9,
+     "stop": 8,
      "target": 3,
      "eod": 3
     }
    },
    "older": {
-    "trades": 95,
-    "pnl": 3445.0,
-    "win_rate": 0.295,
-    "profit_factor": 1.16,
+    "trades": 97,
+    "pnl": 4089.0,
+    "win_rate": 0.309,
+    "profit_factor": 1.19,
     "max_drawdown": -5399.0,
-    "avg_win": 879.0,
-    "avg_loss": -316.0,
-    "per_day": 57.0,
-    "green_days": "19/60",
+    "avg_win": 862.0,
+    "avg_loss": -325.0,
+    "per_day": 68.0,
+    "green_days": "20/60",
     "exits": {
-     "momentum": 52,
+     "momentum": 53,
      "stop": 26,
-     "eod": 13,
+     "eod": 14,
      "target": 4
     }
    },
@@ -528,53 +528,53 @@
     "skip_market_mixed": 1
    },
    "train": {
-    "trades": 66,
-    "pnl": 10424.0,
-    "win_rate": 0.318,
-    "profit_factor": 1.65,
+    "trades": 65,
+    "pnl": 8951.0,
+    "win_rate": 0.292,
+    "profit_factor": 1.55,
     "max_drawdown": -6666.0,
-    "avg_win": 1261.0,
-    "avg_loss": -357.0,
-    "per_day": 261.0,
-    "green_days": "13/40",
+    "avg_win": 1328.0,
+    "avg_loss": -354.0,
+    "per_day": 224.0,
+    "green_days": "12/40",
     "exits": {
-     "momentum": 36,
-     "stop": 13,
-     "eod": 10,
+     "momentum": 37,
+     "stop": 12,
+     "eod": 9,
      "target": 7
     }
    },
    "test": {
-    "trades": 18,
-    "pnl": 2173.0,
-    "win_rate": 0.333,
-    "profit_factor": 1.53,
+    "trades": 17,
+    "pnl": 2409.0,
+    "win_rate": 0.353,
+    "profit_factor": 1.63,
     "max_drawdown": -1645.0,
     "avg_win": 1041.0,
-    "avg_loss": -340.0,
-    "per_day": 109.0,
+    "avg_loss": -349.0,
+    "per_day": 120.0,
     "green_days": "4/20",
     "exits": {
-     "momentum": 7,
      "stop": 7,
+     "momentum": 6,
      "target": 2,
      "eod": 2
     }
    },
    "older": {
-    "trades": 81,
-    "pnl": -723.0,
-    "win_rate": 0.272,
-    "profit_factor": 0.96,
+    "trades": 82,
+    "pnl": 528.0,
+    "win_rate": 0.293,
+    "profit_factor": 1.03,
     "max_drawdown": -7105.0,
-    "avg_win": 849.0,
-    "avg_loss": -329.0,
-    "per_day": -12.0,
-    "green_days": "17/60",
+    "avg_win": 830.0,
+    "avg_loss": -334.0,
+    "per_day": 9.0,
+    "green_days": "18/60",
     "exits": {
      "momentum": 46,
      "stop": 22,
-     "eod": 11,
+     "eod": 12,
      "target": 2
     }
    },
@@ -588,53 +588,53 @@
     ]
    },
    "train": {
-    "trades": 69,
-    "pnl": 11717.0,
-    "win_rate": 0.29,
-    "profit_factor": 1.65,
+    "trades": 67,
+    "pnl": 11672.0,
+    "win_rate": 0.284,
+    "profit_factor": 1.67,
     "max_drawdown": -6984.0,
-    "avg_win": 1482.0,
-    "avg_loss": -366.0,
-    "per_day": 293.0,
+    "avg_win": 1526.0,
+    "avg_loss": -361.0,
+    "per_day": 292.0,
     "green_days": "13/40",
     "exits": {
-     "momentum": 39,
+     "momentum": 38,
      "stop": 15,
      "target": 8,
-     "eod": 7
+     "eod": 6
     }
    },
    "test": {
     "trades": 17,
-    "pnl": 4256.0,
-    "win_rate": 0.353,
-    "profit_factor": 2.01,
+    "pnl": 3190.0,
+    "win_rate": 0.294,
+    "profit_factor": 1.68,
     "max_drawdown": -1630.0,
-    "avg_win": 1409.0,
-    "avg_loss": -381.0,
-    "per_day": 213.0,
-    "green_days": "5/20",
+    "avg_win": 1574.0,
+    "avg_loss": -390.0,
+    "per_day": 159.0,
+    "green_days": "4/20",
     "exits": {
-     "stop": 9,
-     "momentum": 4,
+     "stop": 8,
+     "momentum": 5,
      "target": 3,
      "eod": 1
     }
    },
    "older": {
-    "trades": 67,
-    "pnl": -341.0,
-    "win_rate": 0.269,
-    "profit_factor": 0.98,
+    "trades": 69,
+    "pnl": 303.0,
+    "win_rate": 0.29,
+    "profit_factor": 1.02,
     "max_drawdown": -4804.0,
-    "avg_win": 987.0,
-    "avg_loss": -370.0,
-    "per_day": -6.0,
-    "green_days": "17/60",
+    "avg_win": 950.0,
+    "avg_loss": -382.0,
+    "per_day": 5.0,
+    "green_days": "18/60",
     "exits": {
-     "momentum": 33,
+     "momentum": 34,
      "stop": 25,
-     "eod": 5,
+     "eod": 6,
      "target": 4
     }
    },
@@ -643,61 +643,61 @@
  ],
  "tuned": {
   "params": {
-   "stop_pct": 0.016,
-   "target_pct": 0.032,
+   "stop_pct": 0.012,
+   "target_pct": 0.036,
    "vol_mult": 3.0,
    "max_extension": 0.04,
    "time_stop_min": 999,
-   "position_x": 0.5,
+   "position_x": 0.67,
    "momentum_exit": 0,
    "entry_window_min": 999
   },
   "train": {
-   "trades": 114,
-   "pnl": 12061.0,
-   "win_rate": 0.447,
-   "profit_factor": 1.39,
-   "max_drawdown": -4464.0,
-   "avg_win": 848.0,
-   "avg_loss": -495.0,
-   "per_day": 302.0,
-   "green_days": "23/40",
+   "trades": 124,
+   "pnl": 14162.0,
+   "win_rate": 0.468,
+   "profit_factor": 1.37,
+   "max_drawdown": -5926.0,
+   "avg_win": 902.0,
+   "avg_loss": -578.0,
+   "per_day": 354.0,
+   "green_days": "24/40",
    "exits": {
-    "eod": 53,
-    "stop": 40,
-    "target": 21
+    "stop": 64,
+    "eod": 48,
+    "target": 12
    }
   },
   "test": {
-   "trades": 55,
-   "pnl": -7120.0,
-   "win_rate": 0.418,
-   "profit_factor": 0.65,
-   "max_drawdown": -9234.0,
-   "avg_win": 579.0,
-   "avg_loss": -638.0,
-   "per_day": -356.0,
+   "trades": 66,
+   "pnl": -18358.0,
+   "win_rate": 0.288,
+   "profit_factor": 0.41,
+   "max_drawdown": -18481.0,
+   "avg_win": 665.0,
+   "avg_loss": -659.0,
+   "per_day": -918.0,
    "green_days": "5/20",
    "exits": {
-    "stop": 33,
-    "eod": 19,
-    "target": 3
+    "stop": 49,
+    "eod": 15,
+    "target": 2
    }
   },
   "all": {
-   "trades": 169,
-   "pnl": 4941.0,
-   "win_rate": 0.438,
-   "profit_factor": 1.1,
-   "max_drawdown": -9761.0,
-   "avg_win": 764.0,
-   "avg_loss": -543.0,
-   "per_day": 82.0,
-   "green_days": "28/60",
+   "trades": 190,
+   "pnl": -4196.0,
+   "win_rate": 0.405,
+   "profit_factor": 0.94,
+   "max_drawdown": -18929.0,
+   "avg_win": 843.0,
+   "avg_loss": -612.0,
+   "per_day": -70.0,
+   "green_days": "29/60",
    "exits": {
-    "stop": 73,
-    "eod": 72,
-    "target": 24
+    "stop": 113,
+    "eod": 63,
+    "target": 14
    }
   }
  },
