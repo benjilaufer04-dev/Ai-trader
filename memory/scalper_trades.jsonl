@@ -61,3 +61,5 @@
 {"ts": "2026-12-07T16:02:09+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1072, "entry": 47.0, "signal_volume_x": 2.09}
 {"ts": "2026-12-07T19:00:18+00:00", "symbol": "TSLA", "side": "sell", "qty": 139, "entry": 366.62, "exit": 366.22, "pnl": -55.6, "reason": "run time limit - handing over flat"}
 {"ts": "2026-12-07T19:00:22+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1072, "entry": 47.0, "exit": 47.22, "pnl": 235.84, "reason": "run time limit - handing over flat"}
+{"ts": "2026-12-09T15:31:01+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1113, "entry": 45.361231, "signal_volume_x": 2.34}
+{"ts": "2026-12-09T15:42:12+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1113, "entry": 45.361231, "exit": 44.913261, "pnl": -498.59, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
