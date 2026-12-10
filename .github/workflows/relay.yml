@@ -1,0 +1,45 @@
+name: Relay (starts the scalper when GitHub skips its schedule)
+
+# 12-08..12-10: GitHub fired no scheduled runs during the session (10-14h late, at night).
+# This job sleeps in hops (< 6h job limit) and dispatches scalper run 1 at 08:00 ET on weekdays,
+# unless a scalper run already started today. It always hands over to the next relay job, so it keeps
+# itself alive; any finished scalper run restarts it if the chain broke. Paper settings live in scalper.yml.
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: relay
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sleep, then start the scalper or hand over
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          ran_today() {
+            since=$(date -u -d "@$(TZ=America/New_York date -d 'today 07:30' +%s)" +%FT%TZ)
+            gh api -X GET "repos/$R/actions/workflows/scalper.yml/runs" -f created=">=$since" -f per_page=1 --jq .total_count || echo 0
+          }
+          read action secs < <(python relay.py --ran-today "$(ran_today)")
+          echo "plan: $action after $((secs/60)) min"
+          sleep "$secs"
+          if [ "$action" = "start" ]; then
+            n=$(ran_today)
+            if [ "$n" != "0" ]; then echo "a scalper run already started today ($n) - nothing to do"
+            else gh api -X POST "repos/$R/actions/workflows/scalper.yml/dispatches" -f ref=main -f "inputs[part]=1" \
+                 && echo "started scalper run 1"; fi
+          fi
+          gh api -X POST "repos/$R/actions/workflows/relay.yml/dispatches" -f ref=main && echo "handed over to the next relay job"

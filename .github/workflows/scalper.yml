@@ -22,6 +22,10 @@ on:
         description: "Dry run (no orders)"
         type: boolean
         default: false
+      part:
+        description: "Started by the relay/run 1: 1 = run 1 (270 min, then starts run 2), 2 = run 2 (until the close)"
+        required: false
+        default: ""
 
 concurrency:
   group: scalper
@@ -62,6 +66,8 @@ jobs:
           ARGS=""
           if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="--job-limit 340"; fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "50 17 * * 1-5" ]; then ARGS="--minutes 270 --job-limit 340"; fi
+          if [ "${{ inputs.part }}" = "1" ]; then ARGS="--minutes 270 --job-limit 340"; fi
+          if [ "${{ inputs.part }}" = "2" ]; then ARGS="--job-limit 340"; fi
           if [ -n "${{ inputs.minutes }}" ]; then ARGS="--minutes ${{ inputs.minutes }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ "${{ inputs.force_trade }}" = "true" ]; then ARGS="$ARGS --force-trade"; fi
@@ -76,6 +82,20 @@ jobs:
           git commit -q -m "memory: scalper trades"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
           exit 1
+      # 12-10: third day without scheduled runs in the session. A run that hands over during the session
+      # starts run 2 itself if nothing is queued (never from a run 2 or a dry run, so it cannot loop).
+      - name: Start run 2 if GitHub skipped its schedule
+        if: always() && inputs.dry_run != true && inputs.part != '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(TZ=America/New_York date +%H%M); dow=$(TZ=America/New_York date +%u)
+          if [ "$dow" -gt 5 ] || [ "$now" -lt 0930 ] || [ "$now" -gt 1530 ]; then echo "not during the session (ET $now) - skip"; exit 0; fi
+          busy=$(gh api "repos/${{ github.repository }}/actions/workflows/scalper.yml/runs?per_page=10" \
+                 --jq '[.workflow_runs[] | select(.status!="completed" and .id!=${{ github.run_id }})] | length' || echo 1)
+          if [ "$busy" != "0" ]; then echo "another scalper run is queued/running ($busy) - it takes over"; exit 0; fi
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/scalper.yml/dispatches" \
+             -f ref=main -f "inputs[part]=2" && echo "started scalper run 2"
       # 12-08/12-09: GitHub fired none of the scheduled runs during the day. A finished scalper run
       # starts the swing bot (live, not dry) if it has not decided today and no swing run is waiting.
       # swing.py waits for 15:55 ET and decides once per day (swing_decided.txt), so extra runs are harmless.
@@ -101,3 +121,13 @@ jobs:
           if [ "$busy" != "0" ]; then echo "a swing run is already queued/running ($busy)"; exit 0; fi
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/swing.yml/dispatches" \
              -f ref=main -f "inputs[dry_run]=false" && echo "started the swing bot (live, paper)"
+      # Keep the relay (relay.yml) alive: it starts tomorrow's run 1 at 08:00 ET even if GitHub skips the schedule.
+      - name: Make sure the relay is running
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh api "repos/${{ github.repository }}/actions/workflows/relay.yml/runs?per_page=10" \
+                 --jq '[.workflow_runs[] | select(.status!="completed")] | length' || echo 1)
+          if [ "$busy" != "0" ]; then echo "relay already running ($busy)"; exit 0; fi
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/relay.yml/dispatches" -f ref=main && echo "started the relay"
