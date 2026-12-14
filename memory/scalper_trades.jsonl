@@ -65,3 +65,5 @@
 {"ts": "2026-12-09T15:42:12+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1113, "entry": 45.361231, "exit": 44.913261, "pnl": -498.59, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
 {"ts": "2026-12-11T16:28:09+00:00", "symbol": "TSLA", "side": "buy", "qty": 144, "entry": 347.967222, "signal_volume_x": 2.15}
 {"ts": "2026-12-11T16:43:13+00:00", "symbol": "TSLA", "side": "sell", "qty": 144, "entry": 347.967222, "exit": 345.765, "pnl": -317.12, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
+{"ts": "2026-12-14T15:39:09+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1086, "entry": 46.08, "signal_volume_x": 2.1}
+{"ts": "2026-12-14T17:17:21+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1086, "entry": 46.08, "exit": 48.35, "pnl": 2465.22, "reason": "target 48.29"}
