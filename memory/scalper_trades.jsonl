@@ -67,3 +67,7 @@
 {"ts": "2026-12-11T16:43:13+00:00", "symbol": "TSLA", "side": "sell", "qty": 144, "entry": 347.967222, "exit": 345.765, "pnl": -317.12, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
 {"ts": "2026-12-14T15:39:09+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1086, "entry": 46.08, "signal_volume_x": 2.1}
 {"ts": "2026-12-14T17:17:21+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1086, "entry": 46.08, "exit": 48.35, "pnl": 2465.22, "reason": "target 48.29"}
+{"ts": "2026-12-15T15:14:15+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1036, "entry": 49.401728, "signal_volume_x": 2.4}
+{"ts": "2026-12-15T15:24:51+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1036, "entry": 49.401728, "exit": 48.592741, "pnl": -838.11, "reason": "stop order 48.61"}
+{"ts": "2026-12-15T16:08:20+00:00", "symbol": "SOXL", "side": "buy", "qty": 1594, "entry": 31.99, "signal_volume_x": 2.56}
+{"ts": "2026-12-15T16:34:58+00:00", "symbol": "SOXL", "side": "sell", "qty": 1594, "entry": 31.99, "exit": 31.48, "pnl": -812.94, "reason": "stop order 31.48"}
