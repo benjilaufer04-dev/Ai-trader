@@ -193,6 +193,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
                         "weekday": pd.Timestamp(day).day_name()[:3]}
                 if cfg.get("skip_market_mixed") and feat["market"] == "mixed":
                     continue   # rule check only (needs ctx = QQQ bars); off in live
+                if cfg.get("max_daymove") and feat["daymove"] >= cfg["max_daymove"]:
+                    continue   # rule check only: skip if already up this much since the open; off in live
                 cands.append((p["score"][idx], s, p["o"][idx + 1], feat))
             for score, s, px, feat in sorted(cands, key=lambda x: x[0], reverse=True):
                 if len(open_pos) >= cfg["max_positions"]:
@@ -395,6 +397,8 @@ RULE_CHECKS = [
     ("skip entries when the market (QQQ) is mixed (lesson AVOID market=mixed, 11-30 and 12-01)",
      {"skip_market_mixed": 1}),
     ("drop TSLA (lost on both halves 10 nights running, 11-16..12-03)", {"skip_symbols": ("TSLA",)}),
+    ("skip entries when already up 2%+ since the open (lesson 12-15: FAVOR move 0-2%; 2-5% PF<1 both halves)",
+     {"max_daymove": 0.02}),
     # "drop TQQQ" passed all 3 parts on 12-07 and went live (TQQQ removed from SCALP_SYMBOLS);
     # to re-check TQQQ, run backtest.yml with symbols=TQQQ,SQQQ,SOXL,SOXS,TSLA (report only).
 ]

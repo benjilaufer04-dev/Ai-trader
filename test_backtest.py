@@ -236,3 +236,13 @@ def test_skip_symbols_drops_tqqq():
 def test_live_symbols_without_tqqq():
     import scalper
     assert "TQQQ" not in scalper.CFG["symbols"] or __import__("os").environ.get("SCALP_SYMBOLS")
+
+
+def test_max_daymove_skips_entries_already_up_that_much():
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=10, seed=1)
+    cfg = bt.with_params(dict(bt.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    free = bt.simulate(bars, days, cfg)
+    cut = sorted(t["daymove"] for t in free)[len(free) // 2]   # median: some above, some below
+    filt = bt.simulate(bars, days, dict(cfg, max_daymove=cut))
+    assert filt and all(t["daymove"] < cut for t in filt)
+    assert "max_daymove" not in bt.sc.CFG   # never on in live
