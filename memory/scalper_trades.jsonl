@@ -71,3 +71,7 @@
 {"ts": "2026-12-15T15:24:51+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1036, "entry": 49.401728, "exit": 48.592741, "pnl": -838.11, "reason": "stop order 48.61"}
 {"ts": "2026-12-15T16:08:20+00:00", "symbol": "SOXL", "side": "buy", "qty": 1594, "entry": 31.99, "signal_volume_x": 2.56}
 {"ts": "2026-12-15T16:34:58+00:00", "symbol": "SOXL", "side": "sell", "qty": 1594, "entry": 31.99, "exit": 31.48, "pnl": -812.94, "reason": "stop order 31.48"}
+{"ts": "2026-12-16T15:10:16+00:00", "symbol": "SOXL", "side": "buy", "qty": 1446, "entry": 35.14, "signal_volume_x": 2.17}
+{"ts": "2026-12-16T15:13:18+00:00", "symbol": "SOXL", "side": "sell", "qty": 1446, "entry": 35.14, "exit": 34.567109, "pnl": -828.4, "reason": "stop order 34.58"}
+{"ts": "2026-12-16T15:30:02+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1024, "entry": 49.05, "signal_volume_x": 2.22}
+{"ts": "2026-12-16T16:20:33+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1024, "entry": 49.05, "exit": 49.634961, "pnl": 599.0, "reason": "stop order 49.64"}
