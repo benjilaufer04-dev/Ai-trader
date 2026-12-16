@@ -114,12 +114,42 @@ class Swing:
         return float(self.d.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols=sym,
                                                                            feed=DataFeed.IEX))[sym].price)
 
-    def cancel_orders(self, sym):
+    def open_orders(self, sym):
         from alpaca.trading.enums import QueryOrderStatus
         from alpaca.trading.requests import GetOrdersRequest
-        for o in self.t.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[sym])):
+        # all open orders, filtered here (the broker-side symbol filter missed the stop on 12-16)
+        return [o for o in self.t.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=500))
+                if str(getattr(o, "symbol", "")).upper() == sym]
+
+    def cancel_orders(self, sym, wait_s=30):
+        """Cancel every open order on sym (the protective stop) and WAIT until the broker confirms,
+        so the shares are free to sell. True when nothing is left open."""
+        for o in self.open_orders(sym):
+            log.info("CANCEL %s order %s (frees the shares for the sell)", sym, o.id)
             self.t.cancel_order_by_id(o.id)
-        time.sleep(2)
+        for _ in range(max(1, int(wait_s // 2))):
+            time.sleep(2)
+            if not self.open_orders(sym):
+                return True
+        log.warning("%s: orders still open after %ds", sym, wait_s)
+        return False
+
+    def sell_all(self, sym, q, entry):
+        """Cancel the stop, sell. Retries; if the sell never goes through, puts a stop back so the
+        position is never left unprotected overnight, then fails loudly."""
+        from alpaca.trading.enums import OrderSide, TimeInForce
+        from alpaca.trading.requests import MarketOrderRequest
+        for attempt in range(3):
+            self.cancel_orders(sym)
+            try:
+                return self.t.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=OrderSide.SELL,
+                                                              time_in_force=TimeInForce.DAY))
+            except Exception as e:
+                log.error("%s sell failed (try %d): %s", sym, attempt + 1, str(e)[:300])
+                time.sleep(5)
+        if not self.open_orders(sym):
+            self.place_stop(sym, q, entry)
+        raise SystemExit(f"{sym}: could not sell after 3 tries - stop order kept at the broker")
 
     def wait_fill(self, oid, tries=30):
         for _ in range(tries):
@@ -223,12 +253,10 @@ class Swing:
                 log.info("HOLD  %s one more day (closed weak again).", sym)
             elif action == "sell":
                 q = int(float(held[sym].qty))
-                self.cancel_orders(sym)           # free the shares held by the stop order
-                o = self.t.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=OrderSide.SELL,
-                                                           time_in_force=TimeInForce.DAY))
+                entry = st.get("entry") or float(held[sym].avg_entry_price)
+                o = self.sell_all(sym, q, entry)  # cancels the stop first, waits for the broker
                 fill, _ = self.wait_fill(o.id)
                 fill = fill or price
-                entry = st.get("entry") or float(held[sym].avg_entry_price)
                 pnl = (fill - entry) * q
                 self.record({"ts": ts, "symbol": sym, "side": "sell", "qty": q, "entry": entry, "exit": fill,
                              "pnl": round(pnl, 2), "days": days, "ibs": round(v, 3)})

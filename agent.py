@@ -315,6 +315,12 @@ def status():
         print(f"POSITION {p.symbol:<8} qty {float(p.qty):g} | bought @ ${float(p.avg_entry_price):,.2f} | "
               f"now ${float(p.current_price):,.2f} | value ${float(p.market_value):,.2f} | "
               f"P/L {float(p.unrealized_pl):+,.2f} ({float(p.unrealized_plpc)*100:+.2f}%)")
+    opn = t.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=100))
+    if not opn:
+        print("OPEN     no open orders")
+    for o in opn:   # e.g. the swing bot's protective GTC stop - shown even when it is days old
+        print(f"OPEN     {o.symbol} {str(o.side).split('.')[-1]} {o.qty} {str(o.type).split('.')[-1]} "
+              f"stop {o.stop_price} | {str(o.status).split('.')[-1]} | since {str(o.submitted_at)[:16]}")
     for o in t.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, limit=10)):
         print(f"ORDER    {str(o.submitted_at)[:16]} {str(o.side).split('.')[-1]} {o.symbol} "
               f"{str(o.status).split('.')[-1]} filled {o.filled_qty} @ {o.filled_avg_price}")

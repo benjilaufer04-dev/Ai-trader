@@ -146,3 +146,51 @@ def test_scalper_run_starts_swing_if_github_skips_its_schedule():
     assert "swing_decided.txt" in wf               # not if swing already decided today
     assert 'select(.status!="completed")' in wf    # not if a swing run is already waiting
     assert "PAPER: \"true\"" in open(".github/workflows/swing.yml").read()
+
+
+class StickyStopTrading(FakeTrading):
+    """The broker keeps the stop 'open' for a moment after the cancel and rejects the first sell
+    (what happened live on 2026-12-16: 'insufficient qty available ... held_for_orders 24')."""
+    def __init__(self, *a, reject_sells=1, **k):
+        super().__init__(*a, **k)
+        self.open = [NS(id="stop1", symbol="SMH")]
+        self.reject_sells, self.polls = reject_sells, 0
+
+    def get_orders(self, req):
+        self.polls += 1
+        return list(self.open)
+
+    def cancel_order_by_id(self, oid):
+        self.cancelled += 1
+        self.open = [o for o in self.open if o.id != oid]
+
+    def submit_order(self, req):
+        if req.side.value == "sell" and getattr(req, "stop_price", None) is None and self.reject_sells:
+            self.reject_sells -= 1
+            raise RuntimeError("insufficient qty available for order")
+        if getattr(req, "stop_price", None) is not None:
+            self.open.append(NS(id="stop2", symbol="SMH"))
+        return super().submit_order(req)
+
+
+def test_sell_cancels_stop_and_retries(monkeypatch, tmp_path):
+    pos = NS(symbol="SMH", qty="24", avg_entry_price="291.0")
+    t = StickyStopTrading([pos], fill="305.0")
+    st = {"SMH": {"entry": 291.0, "qty": 24, "days": 1, "last_day": "2000-01-01"}}
+    b = _swing(monkeypatch, tmp_path, t, last_price=305.0, state=st)
+    b.run(now_mode=True)
+    assert t.cancelled == 1 and t.orders[-1].side.value == "sell"
+    row = json.loads((tmp_path / "s.jsonl").read_text().splitlines()[-1])
+    assert row["side"] == "sell" and row["pnl"] == round((305 - 291) * 24, 2)
+
+
+def test_failed_sell_puts_stop_back(monkeypatch, tmp_path):
+    import pytest
+    pos = NS(symbol="SMH", qty="24", avg_entry_price="291.0")
+    t = StickyStopTrading([pos], fill="305.0", reject_sells=99)
+    st = {"SMH": {"entry": 291.0, "qty": 24, "days": 1, "last_day": "2000-01-01"}}
+    b = _swing(monkeypatch, tmp_path, t, last_price=305.0, state=st)
+    with pytest.raises(SystemExit):
+        b.run(now_mode=True)
+    assert any(getattr(o, "stop_price", None) for o in t.orders)     # stop is back at the broker
+    assert not (tmp_path / "decided.txt").exists()                   # next run tries again
