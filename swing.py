@@ -8,7 +8,8 @@ Once per day, ~5 minutes before the close:
   - not holding and IBS < SWING_IBS (0.2)  -> buy SWING_PCT (10%) of the account, no leverage
   - holding and IBS < SWING_IBS again      -> keep holding one more day (max SWING_MAX_DAYS)
   - holding otherwise                      -> sell
-Safety: a protective stop order at the broker (SWING_STOP_PCT, -6%) is always in place overnight;
+Safety: a protective stop order at the broker (SWING_STOP_PCT, -6%) is always in place overnight
+(every run first checks it is there and puts it back if missing);
 no leverage; PAPER lock; skips the day if it starts too late to trade before the close.
 The scalper leaves SWING_SYMBOLS alone (same paper account).
 
@@ -176,9 +177,23 @@ class Swing:
                 time.sleep(10)
         return None
 
+    def ensure_stops(self):
+        """Safety check at the start of every run (market open or closed): every swing position must
+        have its protective stop at the broker. Puts one back if it is missing (12-16: a failed sell
+        left SMH without its stop)."""
+        for p in self.t.get_all_positions():
+            sym = p.symbol.upper()
+            if sym not in CFG["symbols"] or float(p.qty) <= 0 or self.open_orders(sym):
+                continue
+            entry = self.state.get(sym, {}).get("entry") or float(p.avg_entry_price)
+            log.warning("%s held with NO stop order at the broker - placing it now.", sym)
+            if not self.dry:
+                self.place_stop(sym, int(float(p.qty)), entry)
+
     def run(self, now_mode=False):
         from alpaca.trading.enums import OrderSide, TimeInForce
         from alpaca.trading.requests import MarketOrderRequest
+        self.ensure_stops()
         clock = self.t.get_clock()
         if not clock.is_open:
             log.info("Market closed - nothing to do.")

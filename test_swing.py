@@ -110,6 +110,7 @@ def test_decides_only_once_per_day(monkeypatch, tmp_path):
     b.run(now_mode=False)
     assert len(t.orders) == 2                                    # buy + stop
     t.positions = [NS(symbol="SMH", qty="34", avg_entry_price="291.0")]
+    t.get_orders = lambda req: [NS(id="o2", symbol="SMH")]       # its stop is at the broker
     b2 = _swing(monkeypatch, tmp_path, t, last_price=309.0, state=b.state)   # bounced: would sell
     b2.run(now_mode=False)
     assert len(t.orders) == 2                                    # no same-day sell
@@ -194,3 +195,24 @@ def test_failed_sell_puts_stop_back(monkeypatch, tmp_path):
         b.run(now_mode=True)
     assert any(getattr(o, "stop_price", None) for o in t.orders)     # stop is back at the broker
     assert not (tmp_path / "decided.txt").exists()                   # next run tries again
+
+
+def test_missing_stop_is_put_back_even_when_market_closed(monkeypatch, tmp_path):
+    pos = NS(symbol="SMH", qty="24", avg_entry_price="417.36")
+    t = FakeTrading([pos])
+    t.get_clock = lambda: NS(is_open=False)
+    b = _swing(monkeypatch, tmp_path, t, last_price=435.0,
+               state={"SMH": {"entry": 417.36, "qty": 24, "days": 2, "last_day": "2026-12-15"}})
+    b.run()
+    (stop,) = t.orders
+    assert stop.side.value == "sell" and int(stop.qty) == 24 and abs(float(stop.stop_price) - 392.32) < 0.01
+
+
+def test_existing_stop_not_duplicated(monkeypatch, tmp_path):
+    pos = NS(symbol="SMH", qty="24", avg_entry_price="417.36")
+    t = FakeTrading([pos])
+    t.get_orders = lambda req: [NS(id="s", symbol="SMH")]
+    t.get_clock = lambda: NS(is_open=False)
+    b = _swing(monkeypatch, tmp_path, t, last_price=435.0)
+    b.run()
+    assert t.orders == []
