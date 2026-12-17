@@ -405,6 +405,20 @@
    "flag": ""
   }
  ],
+ "live_vs_backtest": {
+  "days": 20,
+  "bt_trades": 24,
+  "live_trades": 24,
+  "bt_pnl": 3759,
+  "live_pnl": 597,
+  "matched": 19,
+  "matched_bt_pnl": 3279,
+  "matched_live_pnl": 1439,
+  "bt_only": 5,
+  "bt_only_pnl": 480,
+  "live_only": 5,
+  "live_only_pnl": -842
+ },
  "rule_checks": [
   {
    "name": "skip the first 30 min (entries from 9:30+30m; lessons: first-30m entries lose)",
