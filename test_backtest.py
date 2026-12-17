@@ -246,3 +246,22 @@ def test_max_daymove_skips_entries_already_up_that_much():
     filt = bt.simulate(bars, days, dict(cfg, max_daymove=cut))
     assert filt and all(t["daymove"] < cut for t in filt)
     assert "max_daymove" not in bt.sc.CFG   # never on in live
+
+
+def test_live_vs_backtest_matches_and_misses():
+    import datetime as dt
+    from backtest import live_vs_backtest
+    d1, d2 = dt.date(2026, 12, 15), dt.date(2026, 12, 16)
+    bt = [{"day": "2026-12-15", "symbol": "SQQQ", "entry_min": 40, "pnl": 500.0, "why": "target"},
+          {"day": "2026-12-15", "symbol": "SOXL", "entry_min": 70, "pnl": -300.0, "why": "stop"},
+          {"day": "2026-12-16", "symbol": "TSLA", "entry_min": 50, "pnl": 200.0, "why": "momentum"},
+          {"day": "2026-12-01", "symbol": "TSLA", "entry_min": 50, "pnl": 999.0, "why": "momentum"}]   # not in days
+    live = [{"day": "2026-12-15", "symbol": "SQQQ", "entry_min": 45, "pnl": -800.0, "why": "stop"},
+            {"day": "2026-12-15", "symbol": "SOXL", "entry_min": 120, "pnl": -100.0, "why": "stop"},  # too far apart
+            {"day": "2026-12-16", "symbol": "SOXS", "entry_min": 60, "pnl": 50.0, "why": "momentum"}]
+    out = live_vs_backtest(bt, live, [d1, d2])
+    s = out["summary"]
+    assert s["bt_trades"] == 3 and s["live_trades"] == 3
+    assert s["matched"] == 1 and s["matched_bt_pnl"] == 500 and s["matched_live_pnl"] == -800
+    assert s["bt_only"] == 2 and s["bt_only_pnl"] == -100
+    assert s["live_only"] == 2 and s["live_only_pnl"] == -50

@@ -341,6 +341,41 @@ def live_trades_with_context(bars, ctx, path=None):
     return out
 
 
+def live_vs_backtest(bt_trades, live, days, window=10):
+    """Same days, side by side: which trades did the backtest take that live missed (and the other way),
+    and how matched trades differ. Explains a live profit factor far below the backtest (criterion 4).
+    A live and a backtest trade match if same day + symbol and entries within `window` minutes."""
+    days = {str(d) for d in days}
+    bt = [t for t in bt_trades if t["day"] in days]
+    lv = [t for t in live if t["day"] in days]
+    used, rows = set(), []
+    out = {"matched": [], "bt_only": [], "live_only": []}
+    for l in lv:
+        hit = None
+        for i, b in enumerate(bt):
+            if i in used or b["day"] != l["day"] or b["symbol"] != l["symbol"]:
+                continue
+            if l.get("entry_min") is None or abs(b["entry_min"] - l["entry_min"]) <= window:
+                hit = i
+                break
+        if hit is None:
+            out["live_only"].append(l)
+        else:
+            used.add(hit)
+            out["matched"].append((bt[hit], l))
+    out["bt_only"] = [b for i, b in enumerate(bt) if i not in used]
+    s = lambda xs: round(sum(x["pnl"] for x in xs))
+    out["summary"] = {
+        "days": len(days), "bt_trades": len(bt), "live_trades": len(lv),
+        "bt_pnl": s(bt), "live_pnl": s(lv),
+        "matched": len(out["matched"]),
+        "matched_bt_pnl": s([b for b, _ in out["matched"]]), "matched_live_pnl": s([l for _, l in out["matched"]]),
+        "bt_only": len(out["bt_only"]), "bt_only_pnl": s(out["bt_only"]),
+        "live_only": len(out["live_only"]), "live_only_pnl": s(out["live_only"]),
+    }
+    return out
+
+
 def current_cfg():
     cfg = dict(sc.CFG)
     if os.path.exists(PARAMS_FILE):
@@ -500,6 +535,24 @@ def main():
                          f"vol x{t.get('vol_x')}, {labs['entry time']}, day move {labs['move since the open']}"
                          + (f" | {', '.join(notes)}" if notes else ""))
         lines.append("")
+        lvb = live_vs_backtest(te_trades, live, test)
+        res["live_vs_backtest"] = lvb["summary"]
+        sm = lvb["summary"]
+        hm = lambda mn: f"{(570 + mn) // 60:02d}:{(570 + mn) % 60:02d}" if mn is not None else "?"
+        lines += ["## Live vs backtest on the same TEST days (why live PF differs; report only)",
+                  f"- backtest {sm['bt_trades']} tr ${sm['bt_pnl']:+,} | live {sm['live_trades']} tr ${sm['live_pnl']:+,}",
+                  f"- same trade in both: {sm['matched']} (backtest ${sm['matched_bt_pnl']:+,} vs live ${sm['matched_live_pnl']:+,})",
+                  f"- backtest only (live missed them): {sm['bt_only']} tr ${sm['bt_only_pnl']:+,}",
+                  f"- live only (backtest would not have taken): {sm['live_only']} tr ${sm['live_only_pnl']:+,}",
+                  "<details><summary>Trade by trade (ET entry time)</summary>", ""]
+        for b, l in lvb["matched"]:
+            lines.append(f"- {b['day']} {b['symbol']} BOTH: bt {hm(b['entry_min'])} {b['why']} ${b['pnl']:+,.0f} | "
+                         f"live {hm(l.get('entry_min'))} {l['why'][:25]} ${l['pnl']:+,.0f}")
+        for b in lvb["bt_only"]:
+            lines.append(f"- {b['day']} {b['symbol']} BACKTEST ONLY: {hm(b['entry_min'])} {b['why']} ${b['pnl']:+,.0f}")
+        for l in lvb["live_only"]:
+            lines.append(f"- {l['day']} {l['symbol']} LIVE ONLY: {hm(l.get('entry_min'))} {l['why'][:25]} ${l['pnl']:+,.0f}")
+        lines += ["", "</details>", ""]
 
     if n_older and older:
         lines += ["## Rule checks (one change vs current; must beat current on TRAIN, TEST and OLDER "
