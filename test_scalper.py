@@ -188,3 +188,48 @@ def test_run_stop_at_respects_job_limit():
     assert scalper.run_stop_at(opened, 270, close, opened, 340) == opened + timedelta(minutes=270)
     # no limits -> the close
     assert scalper.run_stop_at(opened, None, close) == close
+
+
+def test_broker_hiccup_at_start_is_retried(monkeypatch):
+    # 2026-12-18: one Alpaca 500 on /v2/positions at the open crashed the run (scalper missed 3.5h)
+    from types import SimpleNamespace as NS
+    monkeypatch.setattr(sc.time, "sleep", lambda s: None)
+    calls = {"n": 0}
+
+    def flaky():
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise RuntimeError('{"code":50010000,"message":"internal server error occurred"}')
+        return [NS(symbol="GLD", qty="5", avg_entry_price="200", current_price="201")]
+
+    b = sc.Scalper.__new__(sc.Scalper)
+    b.t = NS(get_all_positions=flaky)
+    closed = []
+    b.close = lambda sym, why, px: closed.append(sym)
+    b.trades = {}
+    b.adopt_positions()
+    assert calls["n"] == 3 and closed == ["GLD"]
+
+
+def test_retry_gives_up_after_the_last_try(monkeypatch):
+    import pytest
+    monkeypatch.setattr(sc.time, "sleep", lambda s: None)
+
+    def broken():
+        raise RuntimeError("down")
+    with pytest.raises(RuntimeError):
+        sc.with_retry(broken, tries=3)
+
+
+def test_swing_handover_wait_does_not_hold_the_scalper_lock():
+    # 12-18: run 1 crashed at the open, then slept 3h45m in the swing hand-over while holding the
+    # "scalper" lock, so the replacement run 2 could not trade until 13:15 ET
+    import yaml
+    wf = yaml.safe_load(open(".github/workflows/scalper.yml"))
+    assert "concurrency" not in wf
+    assert wf["jobs"]["scalp"]["concurrency"]["group"] == "scalper"
+    h = wf["jobs"]["handover"]
+    assert "concurrency" not in h and h["needs"] == "scalp" and "always()" in h["if"]
+    names = [s.get("name") for s in h["steps"]]
+    assert "Make sure the swing bot runs today" in names and "Make sure the relay is running" in names
+    assert "13:15" not in str(wf["jobs"]["scalp"]["steps"])   # the long wait is not in the trading job

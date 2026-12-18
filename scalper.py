@@ -92,6 +92,19 @@ SWING_SYMBOLS = {s.strip().upper() for s in os.getenv("SWING_SYMBOLS", "SMH").sp
 
 # ---------- pure logic (tested in test_scalper.py) ----------
 
+def with_retry(fn, tries=6, wait=10, what="broker call"):
+    """Call fn(); on a broker/network error wait and try again (2026-12-18: one Alpaca 500 on
+    /v2/positions at the open crashed the run and the scalper sat out until 13:00 ET)."""
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            log.warning("%s failed (%s) - retry %d/%d in %ds", what, str(e)[:120], i + 1, tries - 1, wait)
+            time.sleep(wait)
+
+
 def indicators(df):
     """df: today's 1-min bars (open/high/low/close/volume), oldest first."""
     c = df["close"]
@@ -194,7 +207,7 @@ class Scalper:
         self.d = StockHistoricalDataClient(key, sec)
         self.dry = dry_run
         self.trades, self.cooldown = {}, {}
-        self.day_start_equity = float(self.t.get_account().last_equity)
+        self.day_start_equity = float(with_retry(self.t.get_account, what="get account").last_equity)
 
     def bars(self, since):
         df = self.d.get_stock_bars(StockBarsRequest(symbol_or_symbols=CFG["symbols"], timeframe=TimeFrame.Minute,
@@ -349,7 +362,7 @@ class Scalper:
     def adopt_positions(self):
         """On start: keep tracking our own symbols, close anything else (leftovers from other bots),
         except the swing bot's positions, which are meant to be held overnight."""
-        for p in self.t.get_all_positions():
+        for p in with_retry(self.t.get_all_positions, what="get positions"):
             sym, entry = p.symbol, float(p.avg_entry_price)
             if sym in SWING_SYMBOLS and sym not in CFG["symbols"]:
                 log.info("LEAVE %s %s (swing bot position)", sym, p.qty)
@@ -390,7 +403,7 @@ class Scalper:
 
     def run(self, minutes=None, force=False, job_limit=None):
         job_started = datetime.now(timezone.utc)
-        clock = self.t.get_clock()
+        clock = with_retry(self.t.get_clock, what="get clock")
         while not clock.is_open:
             wait = (clock.next_open - clock.timestamp).total_seconds()
             if wait > 3 * 3600:
@@ -398,7 +411,7 @@ class Scalper:
                 return
             log.info("Waiting %.0f min for the open...", wait / 60)
             time.sleep(min(wait + 5, 600))
-            clock = self.t.get_clock()
+            clock = with_retry(self.t.get_clock, what="get clock")
         close_at = clock.next_close
         stop_at = run_stop_at(datetime.now(timezone.utc), minutes, close_at, job_started, job_limit)
         session_start = session_open(close_at)
