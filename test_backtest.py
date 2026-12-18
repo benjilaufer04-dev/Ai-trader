@@ -265,3 +265,11 @@ def test_live_vs_backtest_matches_and_misses():
     assert s["matched"] == 1 and s["matched_bt_pnl"] == 500 and s["matched_live_pnl"] == -800
     assert s["bt_only"] == 2 and s["bt_only_pnl"] == -100
     assert s["live_only"] == 2 and s["live_only_pnl"] == -50
+
+
+def test_live_symbols_without_tsla():
+    # TSLA dropped 12-18 (rule check passed TRAIN, TEST and OLDER)
+    import scalper
+    assert "TSLA" not in scalper.CFG["symbols"] or __import__("os").environ.get("SCALP_SYMBOLS")
+    assert 'SCALP_SYMBOLS: "SQQQ,SOXL,SOXS"' in open(".github/workflows/scalper.yml").read()
+    assert "PAPER: \"true\"" in open(".github/workflows/scalper.yml").read()
