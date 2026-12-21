@@ -433,6 +433,8 @@ RULE_CHECKS = [
      {"skip_market_mixed": 1}),
     ("skip entries when already up 2%+ since the open (lesson 12-15: FAVOR move 0-2%; 2-5% PF<1 both halves)",
      {"max_daymove": 0.02}),
+    ("no momentum exit (hold to stop/target/close; live 11-09..12-21: 14 momentum exits -$4,007; "
+     "tuner pick with it off: TEST PF 1.45 vs 1.12 on 12-21)", {"momentum_exit": 0}),
     # "drop TQQQ" passed all 3 parts on 12-07 and went live (TQQQ removed from SCALP_SYMBOLS);
     # to re-check TQQQ, run backtest.yml with symbols=TQQQ,SQQQ,SOXL,SOXS (report only).
     # "drop TSLA" passed all 3 parts on 12-18 (TRAIN PF 1.44->1.75, TEST 1.49->1.77, OLDER 1.05->1.07)

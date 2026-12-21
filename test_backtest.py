@@ -273,3 +273,11 @@ def test_live_symbols_without_tsla():
     assert "TSLA" not in scalper.CFG["symbols"] or __import__("os").environ.get("SCALP_SYMBOLS")
     assert 'SCALP_SYMBOLS: "SQQQ,SOXL,SOXS"' in open(".github/workflows/scalper.yml").read()
     assert "PAPER: \"true\"" in open(".github/workflows/scalper.yml").read()
+
+
+def test_rule_check_no_momentum_exit_never_exits_on_momentum():
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=10, seed=1)
+    cfg = bt.with_params(dict(bt.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    change = dict(bt.RULE_CHECKS)[next(n for n, c in bt.RULE_CHECKS if c == {"momentum_exit": 0})]
+    trades = bt.simulate(bars, days, dict(cfg, **change))
+    assert trades and all(t["why"] != "momentum" for t in trades)
