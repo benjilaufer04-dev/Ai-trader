@@ -640,6 +640,61 @@
     }
    },
    "passes": false
+  },
+  {
+   "name": "no momentum exit (hold to stop/target/close; live 11-09..12-21: 14 momentum exits -$4,007; tuner pick with it off: TEST PF 1.45 vs 1.12 on 12-21)",
+   "change": {
+    "momentum_exit": 0
+   },
+   "train": {
+    "trades": 56,
+    "pnl": 21300.0,
+    "win_rate": 0.446,
+    "profit_factor": 2.26,
+    "max_drawdown": -3348.0,
+    "avg_win": 1528.0,
+    "avg_loss": -546.0,
+    "per_day": 532.0,
+    "green_days": "18/40",
+    "exits": {
+     "stop": 33,
+     "eod": 12,
+     "target": 11
+    }
+   },
+   "test": {
+    "trades": 18,
+    "pnl": -826.0,
+    "win_rate": 0.333,
+    "profit_factor": 0.89,
+    "max_drawdown": -2444.0,
+    "avg_win": 1109.0,
+    "avg_loss": -623.0,
+    "per_day": -41.0,
+    "green_days": "3/20",
+    "exits": {
+     "stop": 14,
+     "target": 2,
+     "eod": 2
+    }
+   },
+   "older": {
+    "trades": 69,
+    "pnl": -4480.0,
+    "win_rate": 0.333,
+    "profit_factor": 0.84,
+    "max_drawdown": -8019.0,
+    "avg_win": 989.0,
+    "avg_loss": -592.0,
+    "per_day": -75.0,
+    "green_days": "18/60",
+    "exits": {
+     "stop": 49,
+     "eod": 15,
+     "target": 5
+    }
+   },
+   "passes": false
   }
  ],
  "tuned": {
