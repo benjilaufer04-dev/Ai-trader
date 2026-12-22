@@ -450,20 +450,20 @@
     }
    },
    "older": {
-    "trades": 71,
-    "pnl": -6537.0,
-    "win_rate": 0.197,
+    "trades": 219,
+    "pnl": -22055.0,
+    "win_rate": 0.224,
     "profit_factor": 0.68,
-    "max_drawdown": -9020.0,
-    "avg_win": 999.0,
-    "avg_loss": -360.0,
-    "per_day": -109.0,
-    "green_days": "12/60",
+    "max_drawdown": -23702.0,
+    "avg_win": 952.0,
+    "avg_loss": -404.0,
+    "per_day": -116.0,
+    "green_days": "41/190",
     "exits": {
-     "momentum": 42,
-     "stop": 21,
-     "eod": 5,
-     "target": 3
+     "momentum": 128,
+     "stop": 69,
+     "eod": 16,
+     "target": 6
     }
    },
    "passes": false
@@ -508,20 +508,20 @@
     }
    },
    "older": {
-    "trades": 70,
-    "pnl": -936.0,
-    "win_rate": 0.243,
-    "profit_factor": 0.95,
-    "max_drawdown": -4005.0,
-    "avg_win": 1031.0,
-    "avg_loss": -349.0,
-    "per_day": -16.0,
-    "green_days": "15/60",
+    "trades": 212,
+    "pnl": -16650.0,
+    "win_rate": 0.245,
+    "profit_factor": 0.75,
+    "max_drawdown": -21262.0,
+    "avg_win": 943.0,
+    "avg_loss": -411.0,
+    "per_day": -88.0,
+    "green_days": "44/190",
     "exits": {
-     "momentum": 39,
-     "stop": 22,
-     "eod": 5,
-     "target": 4
+     "momentum": 121,
+     "stop": 70,
+     "eod": 14,
+     "target": 7
     }
    },
    "passes": false
@@ -565,20 +565,20 @@
     }
    },
    "older": {
-    "trades": 61,
-    "pnl": -5313.0,
+    "trades": 191,
+    "pnl": -20753.0,
     "win_rate": 0.23,
-    "profit_factor": 0.7,
-    "max_drawdown": -5898.0,
-    "avg_win": 898.0,
-    "avg_loss": -381.0,
-    "per_day": -89.0,
-    "green_days": "13/60",
+    "profit_factor": 0.66,
+    "max_drawdown": -21767.0,
+    "avg_win": 934.0,
+    "avg_loss": -421.0,
+    "per_day": -109.0,
+    "green_days": "37/190",
     "exits": {
-     "momentum": 35,
-     "stop": 19,
-     "eod": 5,
-     "target": 2
+     "momentum": 113,
+     "stop": 58,
+     "eod": 15,
+     "target": 5
     }
    },
    "passes": false
@@ -623,20 +623,20 @@
     }
    },
    "older": {
-    "trades": 54,
-    "pnl": -1.0,
-    "win_rate": 0.222,
-    "profit_factor": 1.0,
-    "max_drawdown": -3108.0,
-    "avg_win": 1068.0,
-    "avg_loss": -305.0,
-    "per_day": -0.0,
-    "green_days": "11/60",
+    "trades": 170,
+    "pnl": -7333.0,
+    "win_rate": 0.235,
+    "profit_factor": 0.84,
+    "max_drawdown": -13530.0,
+    "avg_win": 980.0,
+    "avg_loss": -358.0,
+    "per_day": -39.0,
+    "green_days": "35/190",
     "exits": {
-     "momentum": 30,
-     "stop": 16,
-     "eod": 5,
-     "target": 3
+     "momentum": 102,
+     "stop": 49,
+     "eod": 13,
+     "target": 6
     }
    },
    "passes": false
@@ -679,24 +679,91 @@
     }
    },
    "older": {
-    "trades": 69,
-    "pnl": -7679.0,
-    "win_rate": 0.319,
-    "profit_factor": 0.73,
-    "max_drawdown": -8834.0,
-    "avg_win": 926.0,
-    "avg_loss": -597.0,
-    "per_day": -128.0,
-    "green_days": "17/60",
+    "trades": 211,
+    "pnl": -17770.0,
+    "win_rate": 0.36,
+    "profit_factor": 0.79,
+    "max_drawdown": -17614.0,
+    "avg_win": 885.0,
+    "avg_loss": -630.0,
+    "per_day": -94.0,
+    "green_days": "55/190",
     "exits": {
-     "stop": 50,
-     "eod": 15,
-     "target": 4
+     "stop": 149,
+     "eod": 54,
+     "target": 8
     }
    },
    "passes": false
   }
  ],
+ "by_month": {
+  "2025-12": {
+   "n": 9,
+   "pnl": -2111.0,
+   "pf": 0.06
+  },
+  "2026-01": {
+   "n": 25,
+   "pnl": -5038.0,
+   "pf": 0.32
+  },
+  "2026-02": {
+   "n": 15,
+   "pnl": -2295.0,
+   "pf": 0.64
+  },
+  "2026-03": {
+   "n": 28,
+   "pnl": -3621.0,
+   "pf": 0.59
+  },
+  "2026-04": {
+   "n": 37,
+   "pnl": -5628.0,
+   "pf": 0.56
+  },
+  "2026-05": {
+   "n": 18,
+   "pnl": -3384.0,
+   "pf": 0.43
+  },
+  "2026-06": {
+   "n": 20,
+   "pnl": 1893.0,
+   "pf": 1.29
+  },
+  "2026-07": {
+   "n": 28,
+   "pnl": -1759.0,
+   "pf": 0.81
+  },
+  "2026-08": {
+   "n": 17,
+   "pnl": 2594.0,
+   "pf": 1.73
+  },
+  "2026-09": {
+   "n": 36,
+   "pnl": -2197.0,
+   "pf": 0.75
+  },
+  "2026-10": {
+   "n": 39,
+   "pnl": 7479.0,
+   "pf": 1.69
+  },
+  "2026-11": {
+   "n": 20,
+   "pnl": 9567.0,
+   "pf": 3.33
+  },
+  "2026-12": {
+   "n": 17,
+   "pnl": 629.0,
+   "pf": 1.12
+  }
+ },
  "tuned": {
   "params": {
    "stop_pct": 0.016,
@@ -758,38 +825,38 @@
   }
  },
  "older_check": {
-  "days": "2026-07-06..2026-09-28",
+  "days": "2025-12-24..2026-09-28",
   "new": {
-   "trades": 93,
-   "pnl": -14383.0,
-   "win_rate": 0.301,
-   "profit_factor": 0.65,
-   "max_drawdown": -16878.0,
-   "avg_win": 963.0,
-   "avg_loss": -636.0,
-   "per_day": -240.0,
-   "green_days": "17/60",
+   "trades": 285,
+   "pnl": -22565.0,
+   "win_rate": 0.347,
+   "profit_factor": 0.81,
+   "max_drawdown": -22409.0,
+   "avg_win": 993.0,
+   "avg_loss": -650.0,
+   "per_day": -119.0,
+   "green_days": "58/190",
    "exits": {
-    "stop": 70,
-    "eod": 17,
-    "target": 6
+    "stop": 209,
+    "eod": 58,
+    "target": 18
    }
   },
   "current": {
-   "trades": 74,
-   "pnl": -2768.0,
-   "win_rate": 0.23,
-   "profit_factor": 0.86,
-   "max_drawdown": -4804.0,
-   "avg_win": 1031.0,
-   "avg_loss": -356.0,
-   "per_day": -46.0,
-   "green_days": "15/60",
+   "trades": 229,
+   "pnl": -20492.0,
+   "win_rate": 0.231,
+   "profit_factor": 0.71,
+   "max_drawdown": -22862.0,
+   "avg_win": 950.0,
+   "avg_loss": -403.0,
+   "per_day": -108.0,
+   "green_days": "45/190",
    "exits": {
-    "momentum": 43,
-    "stop": 22,
-    "eod": 5,
-    "target": 4
+    "momentum": 135,
+    "stop": 71,
+    "eod": 16,
+    "target": 7
    }
   },
   "ok": false
