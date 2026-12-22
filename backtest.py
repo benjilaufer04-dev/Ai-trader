@@ -246,6 +246,20 @@ def breakdown(trades):
     return {"by_symbol": agg("symbol"), "by_entry_time": agg("bucket")}
 
 
+def by_month(trades):
+    """Current settings' P/L per calendar month (report only). Added 12-23: TRAIN PF ~2 but TEST
+    PF 1.04 and OLDER PF 0.86 -> is the edge real or only one good stretch (Oct-Nov)?"""
+    out = {}
+    for t in trades:
+        m = str(t["day"])[:7]
+        o = out.setdefault(m, {"n": 0, "pnl": 0.0, "w": 0.0, "l": 0.0})
+        o["n"] += 1; o["pnl"] += t["pnl"]
+        if t["pnl"] > 0: o["w"] += t["pnl"]
+        else: o["l"] -= t["pnl"]
+    return {m: {"n": o["n"], "pnl": round(o["pnl"], 0), "pf": round(o["w"] / o["l"], 2) if o["l"] > 0 else 99}
+            for m, o in sorted(out.items())}
+
+
 FEATURES = {
     "signal volume": ("vol_x", [(0, 3, "<3x"), (3, 5, "3-5x"), (5, 1e9, "5x+")]),
     "distance above VWAP": ("ext", [(-1, 0.005, "<0.5%"), (0.005, 0.01, "0.5-1%"), (0.01, 1, "1-2%")]),
@@ -574,6 +588,13 @@ def main():
             res["rule_checks"].append({"name": name, "change": change, **var, "passes": ok})
             lines.append(f"- {name}: TRAIN {_short(var['train'])} | TEST {_short(var['test'])} | "
                          f"OLDER {_short(var['older'])} -> {'PASSES (candidate)' if ok else 'no'}")
+        lines.append("")
+        months = by_month(simulate(bars, list(older) + list(days), base, ctx=ctx))
+        res["by_month"] = months
+        good = sum(1 for v in months.values() if v["pnl"] > 0)
+        lines += [f"## Current settings month by month (OLDER + 60 days; {good}/{len(months)} months profitable; report only)",
+                  "A real edge should make money in most months, not only in one stretch.", ""]
+        lines += [f"- {m}: {v['n']} tr ${v['pnl']:+,.0f} PF {v['pf']}" for m, v in months.items()]
         lines.append("")
 
     if a.inverse:

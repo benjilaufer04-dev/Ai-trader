@@ -281,3 +281,12 @@ def test_rule_check_no_momentum_exit_never_exits_on_momentum():
     change = dict(bt.RULE_CHECKS)[next(n for n, c in bt.RULE_CHECKS if c == {"momentum_exit": 0})]
     trades = bt.simulate(bars, days, dict(cfg, **change))
     assert trades and all(t["why"] != "momentum" for t in trades)
+
+
+def test_by_month_splits_pnl_and_pf():
+    trades = [{"day": "2026-10-01", "pnl": 300.0}, {"day": "2026-10-20", "pnl": -100.0},
+              {"day": "2026-11-03", "pnl": -50.0}]
+    m = bt.by_month(trades)
+    assert list(m) == ["2026-10", "2026-11"]
+    assert m["2026-10"] == {"n": 2, "pnl": 200.0, "pf": 3.0}
+    assert m["2026-11"]["pf"] == 0.0 and m["2026-11"]["pnl"] == -50.0
