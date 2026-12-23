@@ -1,1 +1,64 @@
-{}
+{
+ "vwap": {
+  "params": {
+   "max_positions": 2,
+   "risk_pct": 0.005,
+   "max_x": 2.0,
+   "last_entry_min": 180,
+   "setup": "vwap",
+   "trend_bars": 60,
+   "touch": 0.003,
+   "rr": 2.0,
+   "filter": 1,
+   "breakeven_r": 1.0
+  },
+  "train": {
+   "trades": 31,
+   "pnl": 600.0,
+   "win_rate": 0.419,
+   "profit_factor": 1.08,
+   "max_drawdown": -3331.0,
+   "avg_win": 612.0,
+   "avg_loss": -409.0,
+   "per_day": 15.0,
+   "green_days": "8/40",
+   "exits": {
+    "stop": 13,
+    "eod": 12,
+    "target": 6
+   }
+  },
+  "test": {
+   "trades": 13,
+   "pnl": 263.0,
+   "win_rate": 0.385,
+   "profit_factor": 1.09,
+   "max_drawdown": -2827.0,
+   "avg_win": 618.0,
+   "avg_loss": -353.0,
+   "per_day": 13.0,
+   "green_days": "3/20",
+   "exits": {
+    "stop": 8,
+    "eod": 3,
+    "target": 2
+   }
+  },
+  "older": {
+   "trades": 42,
+   "pnl": 1298.0,
+   "win_rate": 0.381,
+   "profit_factor": 1.14,
+   "max_drawdown": -3873.0,
+   "avg_win": 670.0,
+   "avg_loss": -362.0,
+   "per_day": 22.0,
+   "green_days": "14/60",
+   "exits": {
+    "stop": 23,
+    "eod": 10,
+    "target": 9
+   }
+  }
+ }
+}
