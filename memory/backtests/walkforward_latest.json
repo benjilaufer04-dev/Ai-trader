@@ -1,0 +1,29 @@
+{
+ "summary": {
+  "fixed": {
+   "trades": 278,
+   "pnl": 2212.0,
+   "profit_factor": 1.03,
+   "max_drawdown": -17670.0,
+   "months_profitable": "4/11"
+  },
+  "retune": {
+   "trades": 465,
+   "pnl": -12580.0,
+   "profit_factor": 0.93,
+   "max_drawdown": -23444.0,
+   "months_profitable": "5/11"
+  },
+  "gated": {
+   "trades": 628,
+   "pnl": -20284.0,
+   "profit_factor": 0.85,
+   "max_drawdown": -28158.0,
+   "months_profitable": "3/11"
+  }
+ },
+ "days": [
+  "2025-12-26",
+  "2026-12-23"
+ ]
+}
