@@ -290,3 +290,33 @@ def test_by_month_splits_pnl_and_pf():
     assert list(m) == ["2026-10", "2026-11"]
     assert m["2026-10"] == {"n": 2, "pnl": 200.0, "pf": 3.0}
     assert m["2026-11"]["pf"] == 0.0 and m["2026-11"]["pnl"] == -50.0
+
+
+def test_walkforward_is_out_of_sample_and_gated_keeps_incumbent():
+    import walkforward as wf
+    from datetime import date
+    days = [date(2026, m, d) for m in (1, 2, 3, 4) for d in (5, 6, 7)]
+    def tr(pnl): return [{"day": "x", "pnl": pnl, "why": "t"}]
+    # cfg 0 (current): +10/day always. cfg 1: +100/day in Jan-Feb, -100/day after (overfit trap).
+    per_cfg = [{d: tr(10) for d in days},
+               {d: tr(100 if d.month <= 2 else -100) for d in days}]
+    score = lambda s: s["pnl"]
+    out = wf.walk_forward(per_cfg, days, 0, train_months=2, score=score, adopt=lambda a, b, c: True)
+    assert [m for m, _, _ in out["fixed"]] == ["2026-03", "2026-04"]   # first 2 months are train only
+    assert out["retune"][0][1] == 1                                    # picked on Jan-Feb only
+    assert sum(t["pnl"] for t in out["retune"][0][2]) == -300          # ...and paid for it in March
+    assert out["retune"][1][1] == 0                                    # Feb-Mar window -> back to cfg 0
+    never = wf.walk_forward(per_cfg, days, 0, train_months=2, score=score, adopt=lambda a, b, c: False)
+    assert all(k == 0 for _, k, _ in never["gated"])
+    s = wf.summarize(out["fixed"])
+    assert s["months_profitable"] == "2/2" and wf.has_edge(s)
+    assert not wf.has_edge(wf.summarize(out["retune"]))
+
+
+def test_walkforward_simulate_all_matches_simulate():
+    import walkforward as wf
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=3)
+    cfg = bt.with_params(dict(bt.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    per = wf.simulate_all(wf.split_by_day(bars, days), [cfg], workers=1)[0]
+    flat = [t["pnl"] for d in days for t in per[d]]
+    assert flat == [t["pnl"] for t in bt.simulate(bars, days, cfg)]
