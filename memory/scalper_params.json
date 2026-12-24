@@ -44,6 +44,6 @@
    "target": 5
   }
  },
- "freeze_until": "2026-12-01",
- "freeze_reason": "Reviewer 11-24: reverted the 11-24 auto-adoption (stop 0.8%/target 1.6%/vol 3x/30-min time stop/1.0x). On 120 days it lost on Jun-Sep (PF 0.82, -$7.7k, DD -$13.7k) vs old settings PF 0.98, -$1.1k, DD -$8.0k: tuned to the recent regime. Auto-adoption paused one week until the gate also checks older days."
+ "freeze_until": "2027-06-30",
+ "freeze_reason": "Reviewer 12-24: auto-adoption frozen. Walk-forward over 12 months (walkforward_2026-12-23_2259.md, all out-of-sample): fixed settings +$2.2k PF 1.03 vs monthly re-tune -$12.6k PF 0.93 vs nightly-style gated re-tune -$20.3k PF 0.85. The self-tuner chases the last good stretch and makes the scalper worse. Unfreeze only if a walk-forward shows re-tuning beats fixed settings."
 }
