@@ -16,15 +16,15 @@
     }
    },
    "test": {
-    "cagr_%": 16.9,
-    "total_%": 58.5,
+    "cagr_%": 17.5,
+    "total_%": 61.3,
     "max_dd_%": -18.7,
-    "sharpe": 1.06,
+    "sharpe": 1.1,
     "exposure_%": 100.0,
     "by_year_%": {
      "2024": 24.9,
      "2025": 17.7,
-     "2026": 7.9
+     "2026": 9.8
     }
    }
   },
@@ -43,15 +43,15 @@
     }
    },
    "test": {
-    "cagr_%": 19.2,
-    "total_%": 67.9,
+    "cagr_%": 19.3,
+    "total_%": 69.0,
     "max_dd_%": -22.7,
-    "sharpe": 0.9,
+    "sharpe": 0.91,
     "exposure_%": 100.0,
     "by_year_%": {
      "2024": 25.6,
      "2025": 20.8,
-     "2026": 10.7
+     "2026": 11.4
     }
    }
   }
@@ -77,23 +77,23 @@
     }
    },
    "test": {
-    "cagr_%": 16.9,
-    "total_%": 58.5,
+    "cagr_%": 17.5,
+    "total_%": 61.3,
     "max_dd_%": -18.7,
-    "sharpe": 1.06,
+    "sharpe": 1.1,
     "exposure_%": 100.0,
     "by_year_%": {
      "2024": 24.9,
      "2025": 17.7,
-     "2026": 7.9
+     "2026": 9.8
     }
    },
    "robust_test_sharpe": 0.7949999999999999,
    "own_buyhold_test_sharpe": -9,
    "rules_ok": true,
    "trades": 1,
-   "luck_p": 0.35,
-   "placebo_median_sharpe": 1.0,
+   "luck_p": 0.3,
+   "placebo_median_sharpe": 0.91,
    "passed": false
   },
   {
@@ -104,35 +104,35 @@
    },
    "train": {
     "cagr_%": 27.8,
-    "total_%": 132.0,
+    "total_%": 132.2,
     "max_dd_%": -36.4,
-    "sharpe": 0.91,
+    "sharpe": 0.92,
     "exposure_%": 44.0,
     "by_year_%": {
      "2020": 0.0,
      "2021": 73.4,
      "2022": -19.8,
-     "2023": 66.9
+     "2023": 67.0
     }
    },
    "test": {
-    "cagr_%": 15.9,
-    "total_%": 54.8,
+    "cagr_%": 14.1,
+    "total_%": 48.0,
     "max_dd_%": -38.2,
-    "sharpe": 0.55,
-    "exposure_%": 85.0,
+    "sharpe": 0.52,
+    "exposure_%": 84.0,
     "by_year_%": {
      "2024": 36.9,
      "2025": 18.7,
-     "2026": -4.7
+     "2026": -8.9
     }
    },
-   "robust_test_sharpe": 0.775,
-   "own_buyhold_test_sharpe": 0.73,
+   "robust_test_sharpe": 0.765,
+   "own_buyhold_test_sharpe": 0.74,
    "rules_ok": false,
-   "trades": 14,
-   "luck_p": 0.6,
-   "placebo_median_sharpe": 0.67,
+   "trades": 15,
+   "luck_p": 0.65,
+   "placebo_median_sharpe": 0.63,
    "passed": false
   },
   {
@@ -146,7 +146,7 @@
    },
    "train": {
     "cagr_%": 23.5,
-    "total_%": 106.0,
+    "total_%": 106.2,
     "max_dd_%": -54.0,
     "sharpe": 0.76,
     "exposure_%": 48.0,
@@ -158,7 +158,7 @@
     }
    },
    "test": {
-    "cagr_%": 18.2,
+    "cagr_%": 18.1,
     "total_%": 63.9,
     "max_dd_%": -44.7,
     "sharpe": 0.58,
@@ -169,12 +169,12 @@
      "2026": -17.9
     }
    },
-   "robust_test_sharpe": 0.605,
-   "own_buyhold_test_sharpe": 0.73,
+   "robust_test_sharpe": 0.6,
+   "own_buyhold_test_sharpe": 0.74,
    "rules_ok": false,
    "trades": 12,
-   "luck_p": 0.55,
-   "placebo_median_sharpe": 0.61,
+   "luck_p": 0.5,
+   "placebo_median_sharpe": 0.54,
    "passed": false
   },
   {
@@ -187,7 +187,7 @@
    },
    "train": {
     "cagr_%": 13.1,
-    "total_%": 52.4,
+    "total_%": 52.5,
     "max_dd_%": -6.1,
     "sharpe": 1.4,
     "exposure_%": 4.0,
@@ -199,7 +199,7 @@
     }
    },
    "test": {
-    "cagr_%": 9.2,
+    "cagr_%": 9.1,
     "total_%": 29.7,
     "max_dd_%": -17.5,
     "sharpe": 0.56,
@@ -211,11 +211,11 @@
     }
    },
    "robust_test_sharpe": 0.9099999999999999,
-   "own_buyhold_test_sharpe": 0.73,
+   "own_buyhold_test_sharpe": 0.74,
    "rules_ok": false,
    "trades": 26,
    "luck_p": 0.2,
-   "placebo_median_sharpe": 0.15,
+   "placebo_median_sharpe": 0.01,
    "passed": false
   },
   {
@@ -239,23 +239,23 @@
     }
    },
    "test": {
-    "cagr_%": 127.8,
+    "cagr_%": 126.8,
     "total_%": 1040.1,
     "max_dd_%": -47.8,
     "sharpe": 1.43,
-    "exposure_%": 46.0,
+    "exposure_%": 45.0,
     "by_year_%": {
      "2024": -12.7,
      "2025": 102.3,
      "2026": 545.7
     }
    },
-   "robust_test_sharpe": 1.12,
-   "own_buyhold_test_sharpe": 0.77,
+   "robust_test_sharpe": 1.115,
+   "own_buyhold_test_sharpe": 0.73,
    "rules_ok": false,
    "trades": 348,
-   "luck_p": 0.05,
-   "placebo_median_sharpe": 0.42,
+   "luck_p": 0.0,
+   "placebo_median_sharpe": -0.07,
    "passed": false
   },
   {
@@ -278,22 +278,22 @@
    },
    "test": {
     "cagr_%": 0.1,
-    "total_%": 0.3,
+    "total_%": 0.4,
     "max_dd_%": -56.0,
     "sharpe": 0.22,
     "exposure_%": 100.0,
     "by_year_%": {
      "2024": 31.4,
      "2025": -33.4,
-     "2026": 14.5
+     "2026": 14.6
     }
    },
-   "robust_test_sharpe": 0.345,
+   "robust_test_sharpe": 0.355,
    "own_buyhold_test_sharpe": 0.44,
    "rules_ok": false,
-   "trades": 1609,
-   "luck_p": 0.6,
-   "placebo_median_sharpe": 0.36,
+   "trades": 1613,
+   "luck_p": 0.5,
+   "placebo_median_sharpe": 0.18,
    "passed": false
   },
   {
@@ -323,107 +323,107 @@
     "exposure_%": 68.0,
     "by_year_%": {
      "2020": 0.0,
-     "2021": 8.6,
+     "2021": 8.7,
      "2022": 31.5,
-     "2023": 7.9
+     "2023": 7.8
     }
    },
    "test": {
-    "cagr_%": 40.3,
-    "total_%": 171.9,
+    "cagr_%": 41.9,
+    "total_%": 182.8,
     "max_dd_%": -36.4,
-    "sharpe": 1.16,
+    "sharpe": 1.19,
     "exposure_%": 100.0,
     "by_year_%": {
      "2024": 39.1,
      "2025": 54.0,
-     "2026": 26.9
+     "2026": 32.0
     }
    },
-   "robust_test_sharpe": 0.96,
+   "robust_test_sharpe": 0.98,
    "own_buyhold_test_sharpe": -9,
    "rules_ok": false,
    "trades": 8,
-   "luck_p": 0.3,
-   "placebo_median_sharpe": 0.83,
+   "luck_p": 0.2,
+   "placebo_median_sharpe": 0.67,
    "passed": false
   }
  ],
  "near_close": {
   "SMH": {
-   "days": 257,
-   "trades": 54,
-   "real_total_%": 49.7,
-   "ideal_total_%": 85.7,
-   "real_win_rate": 0.65,
+   "days": 255,
+   "trades": 53,
+   "real_total_%": 48.5,
+   "ideal_total_%": 83.8,
+   "real_win_rate": 0.64,
    "real_avg_%": 0.83
   },
   "SOXL": {
-   "days": 258,
-   "trades": 51,
-   "real_total_%": 340.2,
-   "ideal_total_%": 445.7,
-   "real_win_rate": 0.67,
-   "real_avg_%": 3.62
+   "days": 256,
+   "trades": 50,
+   "real_total_%": 329.9,
+   "ideal_total_%": 429.6,
+   "real_win_rate": 0.66,
+   "real_avg_%": 3.64
   },
   "TQQQ": {
-   "days": 258,
+   "days": 256,
    "trades": 46,
-   "real_total_%": 56.2,
-   "ideal_total_%": 32.5,
+   "real_total_%": 62.9,
+   "ideal_total_%": 32.7,
    "real_win_rate": 0.54,
-   "real_avg_%": 1.13
+   "real_avg_%": 1.22
   },
   "QQQ": {
-   "days": 259,
-   "trades": 46,
-   "real_total_%": 15.3,
+   "days": 257,
+   "trades": 45,
+   "real_total_%": 15.0,
    "ideal_total_%": 11.0,
-   "real_win_rate": 0.52,
+   "real_win_rate": 0.53,
    "real_avg_%": 0.33
   },
   "swing_rules": {
    "SMH stop none": {
-    "trades": 42,
-    "total_%": 51.5,
-    "win_rate": 0.74,
+    "trades": 41,
+    "total_%": 50.3,
+    "win_rate": 0.73,
     "avg_%": 1.04,
     "worst_%": -8.1,
     "max_dd_%": -10.5,
     "stops": 0
    },
    "SMH stop 0.04": {
-    "trades": 46,
-    "total_%": 69.8,
-    "win_rate": 0.7,
-    "avg_%": 1.22,
+    "trades": 45,
+    "total_%": 68.4,
+    "win_rate": 0.69,
+    "avg_%": 1.23,
     "worst_%": -4.3,
     "max_dd_%": -10.6,
     "stops": 6
    },
    "SMH stop 0.06": {
-    "trades": 45,
-    "total_%": 66.6,
-    "win_rate": 0.71,
-    "avg_%": 1.2,
+    "trades": 44,
+    "total_%": 65.3,
+    "win_rate": 0.7,
+    "avg_%": 1.21,
     "worst_%": -6.1,
     "max_dd_%": -11.9,
     "stops": 3
    },
    "SMH stop 0.08": {
-    "trades": 44,
-    "total_%": 59.1,
-    "win_rate": 0.73,
-    "avg_%": 1.13,
+    "trades": 43,
+    "total_%": 57.8,
+    "win_rate": 0.72,
+    "avg_%": 1.14,
     "worst_%": -8.1,
     "max_dd_%": -15.6,
     "stops": 3
    },
    "SMH stop 0.1": {
-    "trades": 44,
-    "total_%": 54.5,
-    "win_rate": 0.73,
-    "avg_%": 1.07,
+    "trades": 43,
+    "total_%": 53.2,
+    "win_rate": 0.72,
+    "avg_%": 1.08,
     "worst_%": -10.1,
     "max_dd_%": -19.2,
     "stops": 2
