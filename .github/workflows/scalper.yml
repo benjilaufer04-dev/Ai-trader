@@ -123,13 +123,23 @@ jobs:
       - name: Make sure the swing bot runs today
         env:
           GH_TOKEN: ${{ github.token }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
           now=$(TZ=America/New_York date +%H%M); dow=$(TZ=America/New_York date +%u); today=$(TZ=America/New_York date +%F)
           if [ "$dow" -gt 5 ] || [ "$now" -lt 0930 ] || [ "$now" -gt 1530 ]; then echo "not during the session (ET $now) - skip"; exit 0; fi
-          # swing.py only waits up to 170 min, so hand over no earlier than 13:15 ET
+          # swing.py only waits up to 170 min, so hand over 165 min before today's close (13:15 ET on a
+          # normal day). 12-24 half day (close 13:00): the fixed 13:15 came after the close -> no swing
+          # decision. So read today's close from the broker's clock (paper API, read-only); fall back to 13:15.
           # (sleep at most until 350 min after this job started, under the 355-min job timeout)
           started=$(date -d "$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)" +%s)
-          target=$(TZ=America/New_York date -d "today 13:15" +%s)
+          close=$(curl -fsS -m 20 -H "APCA-API-KEY-ID: $ALPACA_API_KEY" -H "APCA-API-SECRET-KEY: $ALPACA_SECRET_KEY" \
+                  https://paper-api.alpaca.markets/v2/clock | jq -r .next_close 2>/dev/null || true)
+          if close_s=$(date -d "$close" +%s 2>/dev/null) && [ "$close_s" -gt "$(date +%s)" ] && [ "$close_s" -lt "$(( $(date +%s) + 12*3600 ))" ]; then
+            target=$((close_s - 165*60)); echo "today's close: $close"
+          else
+            target=$(TZ=America/New_York date -d "today 13:15" +%s); echo "broker clock unavailable - using 13:15 ET"
+          fi
           limit=$((started + 350*60 - 120))
           [ "$target" -gt "$limit" ] && target=$limit
           wait=$((target - $(date +%s)))

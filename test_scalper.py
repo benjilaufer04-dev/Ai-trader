@@ -233,3 +233,14 @@ def test_swing_handover_wait_does_not_hold_the_scalper_lock():
     names = [s.get("name") for s in h["steps"]]
     assert "Make sure the swing bot runs today" in names and "Make sure the relay is running" in names
     assert "13:15" not in str(wf["jobs"]["scalp"]["steps"])   # the long wait is not in the trading job
+
+
+def test_swing_handover_uses_todays_close_for_half_days():
+    # 12-24 half day: the fixed 13:15 ET hand-over came after the 13:00 close -> no swing decision
+    import yaml
+    wf = yaml.safe_load(open(".github/workflows/scalper.yml"))
+    step = [s for s in wf["jobs"]["handover"]["steps"] if s.get("name") == "Make sure the swing bot runs today"][0]
+    run = step["run"]
+    assert "paper-api.alpaca.markets/v2/clock" in run and "api.alpaca.markets" not in run.replace("paper-api.alpaca.markets", "")
+    assert "165*60" in run and "today 13:15" in run          # close - 165 min, fixed 13:15 as fallback
+    assert "ALPACA_API_KEY" in step["env"]
