@@ -23,6 +23,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import pandas as pd
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -74,6 +75,18 @@ def minutes_plan(min_to_close, cfg=CFG):
     if min_to_close < cfg["too_late_min"]:
         return "late"
     return max(0.0, min_to_close - cfg["decide_min_before_close"])
+
+
+def bars_cover_day(bars, session_start, now, min_bars=100, edge_min=30):
+    """True when today's minute bars span the session well enough to trust the day's range.
+    IEX bars are sparse on quiet days (12-28: 292 bars at 15:55 -> the old 'need 300' rule skipped the
+    whole decision), so judge COVERAGE: enough bars, the first one near the open, the last one recent."""
+    if bars is None or len(bars) < min_bars:
+        return False
+    idx = pd.to_datetime(bars.index.get_level_values(-1) if hasattr(bars.index, "levels") else bars.index)
+    first, last = idx.min(), idx.max()
+    edge = timedelta(minutes=edge_min)
+    return first <= session_start + edge and last >= now - edge
 
 
 # ---------- live ----------
@@ -231,7 +244,7 @@ class Swing:
                              "reason": "stop order (approx. price)"})
         for sym in CFG["symbols"]:
             bars = self.today_bars(sym, session_start)
-            if bars is None or len(bars) < 300:
+            if not bars_cover_day(bars, session_start, datetime.now(timezone.utc)):
                 log.warning("%s: not enough bars today (%s) - skipping.", sym, 0 if bars is None else len(bars))
                 continue
             price = self.last_price(sym)

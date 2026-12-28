@@ -74,7 +74,10 @@ def _swing(monkeypatch, tmp_path, trading, last_price, state=None):
     b = sw.Swing.__new__(sw.Swing)
     b.t, b.dry = trading, False
     b.state = state or {}
-    idx = pd.date_range("2026-11-16 14:30", periods=380, freq="1min", tz="UTC")
+    now = datetime.now(timezone.utc)   # bars span today's session up to now (bars_cover_day checks it)
+    ss = (now + timedelta(minutes=5)).astimezone(sw.ZoneInfo("America/New_York")).replace(
+        hour=9, minute=30, second=0, microsecond=0)
+    idx = pd.date_range(min(ss.astimezone(timezone.utc), now - timedelta(minutes=380)), now, periods=380)
     bars = pd.DataFrame({"high": 310.0, "low": 290.0, "close": 300.0}, index=idx)
     b.today_bars = lambda sym, start: bars
     b.last_price = lambda sym: last_price
@@ -216,3 +219,17 @@ def test_existing_stop_not_duplicated(monkeypatch, tmp_path):
     b = _swing(monkeypatch, tmp_path, t, last_price=435.0)
     b.run()
     assert t.orders == []
+
+
+def test_bars_cover_day_sparse_iex_ok_but_gaps_not():
+    ny = sw.ZoneInfo("America/New_York")
+    start = datetime(2026, 12, 28, 9, 30, tzinfo=ny)
+    now = datetime(2026, 12, 28, 15, 55, tzinfo=ny)
+    # 292 sparse bars spread over the whole session (the 12-28 case) -> usable
+    idx = pd.date_range(start.astimezone(timezone.utc), now.astimezone(timezone.utc), periods=292)
+    df = pd.DataFrame({"high": 1.0, "low": 1.0}, index=idx)
+    assert sw.bars_cover_day(df, start, now)
+    assert not sw.bars_cover_day(None, start, now)
+    assert not sw.bars_cover_day(df.iloc[:50], start, now)                    # too few
+    assert not sw.bars_cover_day(df[df.index > idx[150]], start, now)           # missing the morning
+    assert not sw.bars_cover_day(df[df.index < idx[200]], start, now)           # stale (no recent bars)
