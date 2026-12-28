@@ -93,3 +93,7 @@
 {"ts": "2026-12-23T17:19:16+00:00", "symbol": "SOXL", "side": "sell", "qty": 1327, "entry": 37.823286, "exit": 37.59, "pnl": -309.57, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
 {"ts": "2026-12-24T15:21:14+00:00", "symbol": "SOXS", "side": "buy", "qty": 1385, "entry": 35.910289, "signal_volume_x": 2.15}
 {"ts": "2026-12-24T15:54:15+00:00", "symbol": "SOXS", "side": "sell", "qty": 1385, "entry": 35.910289, "exit": 35.82096, "pnl": -123.72, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
+{"ts": "2026-12-28T15:45:14+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1272, "entry": 39.15, "signal_volume_x": 6.78}
+{"ts": "2026-12-28T15:48:18+00:00", "symbol": "SOXS", "side": "buy", "qty": 1292, "entry": 38.520558, "signal_volume_x": 2.54}
+{"ts": "2026-12-28T16:33:04+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1272, "entry": 39.15, "exit": 39.05, "pnl": -127.2, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
+{"ts": "2026-12-28T16:33:13+00:00", "symbol": "SOXS", "side": "sell", "qty": 1292, "entry": 38.520558, "exit": 38.27764, "pnl": -313.85, "reason": "momentum faded (EMA9<EMA21, below VWAP)"}
