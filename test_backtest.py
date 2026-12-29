@@ -320,3 +320,14 @@ def test_walkforward_simulate_all_matches_simulate():
     per = wf.simulate_all(wf.split_by_day(bars, days), [cfg], workers=1)[0]
     flat = [t["pnl"] for d in days for t in per[d]]
     assert flat == [t["pnl"] for t in bt.simulate(bars, days, cfg)]
+
+
+def test_flat_at_min_closes_trades_by_that_minute():
+    bars, days = fake_minute_bars(["TQQQ", "SQQQ"], days=10, seed=1)
+    cfg = bt.with_params(dict(bt.sc.CFG), vol_mult=2.0, entry_window_min=999)
+    cut = dict(cfg, flat_at_min=250)
+    trades = bt.simulate(bars, days, cut)
+    assert trades and all(t["entry_min"] + t["minutes"] <= 250 or t["entry_min"] > 250 for t in trades)
+    assert any(t["why"] == "handover" for t in trades) or not any(
+        t["why"] == "eod" for t in bt.simulate(bars, days, cfg))
+    assert "flat_at_min" not in bt.sc.CFG   # never on in live

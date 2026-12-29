@@ -150,6 +150,8 @@ def simulate(bars, days, cfg, equity=100_000, slip=0.0003, ctx=None):
                         exit_px, why = c, "momentum"
                     elif m >= session_len - cfg["flatten_before_close_min"]:
                         exit_px, why = c, "eod"
+                    elif cfg.get("flat_at_min") and m >= cfg["flat_at_min"]:
+                        exit_px, why = c, "handover"   # rule check only: live run-1 hand-over; off in live
                 if exit_px is not None:
                     exit_px *= (1 - slip)
                     trades.append({"day": str(day), "symbol": s, "entry": t["entry"], "exit": exit_px,
@@ -449,6 +451,8 @@ RULE_CHECKS = [
      {"max_daymove": 0.02}),
     ("no momentum exit (hold to stop/target/close; live 11-09..12-21: 14 momentum exits -$4,007; "
      "tuner pick with it off: TEST PF 1.45 vs 1.12 on 12-21)", {"momentum_exit": 0}),
+    ("flat at 13:40 ET like the live hand-over (live run 1 closes open trades ~13:40; backtest holds to "
+     "15:50; 12-29: bt eod +$1,581 vs live hand-over +$1,196 on the same 2 trades)", {"flat_at_min": 250}),
     # "drop TQQQ" passed all 3 parts on 12-07 and went live (TQQQ removed from SCALP_SYMBOLS);
     # to re-check TQQQ, run backtest.yml with symbols=TQQQ,SQQQ,SOXL,SOXS (report only).
     # "drop TSLA" passed all 3 parts on 12-18 (TRAIN PF 1.44->1.75, TEST 1.49->1.77, OLDER 1.05->1.07)
