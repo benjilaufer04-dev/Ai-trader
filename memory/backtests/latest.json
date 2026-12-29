@@ -690,6 +690,64 @@
     }
    },
    "passes": false
+  },
+  {
+   "name": "flat at 13:40 ET like the live hand-over (live run 1 closes open trades ~13:40; backtest holds to 15:50; 12-29: bt eod +$1,581 vs live hand-over +$1,196 on the same 2 trades)",
+   "change": {
+    "flat_at_min": 250
+   },
+   "train": {
+    "trades": 53,
+    "pnl": 15254.0,
+    "win_rate": 0.377,
+    "profit_factor": 2.13,
+    "max_drawdown": -2660.0,
+    "avg_win": 1440.0,
+    "avg_loss": -411.0,
+    "per_day": 381.0,
+    "green_days": "13/40",
+    "exits": {
+     "momentum": 20,
+     "stop": 18,
+     "handover": 8,
+     "target": 7
+    }
+   },
+   "test": {
+    "trades": 26,
+    "pnl": -142.0,
+    "win_rate": 0.308,
+    "profit_factor": 0.98,
+    "max_drawdown": -4988.0,
+    "avg_win": 895.0,
+    "avg_loss": -406.0,
+    "per_day": -7.0,
+    "green_days": "4/20",
+    "exits": {
+     "momentum": 16,
+     "stop": 5,
+     "handover": 3,
+     "target": 2
+    }
+   },
+   "older": {
+    "trades": 79,
+    "pnl": -3571.0,
+    "win_rate": 0.253,
+    "profit_factor": 0.83,
+    "max_drawdown": -5394.0,
+    "avg_win": 881.0,
+    "avg_loss": -359.0,
+    "per_day": -60.0,
+    "green_days": "17/60",
+    "exits": {
+     "momentum": 48,
+     "stop": 19,
+     "handover": 10,
+     "target": 2
+    }
+   },
+   "passes": false
   }
  ],
  "by_month": {
