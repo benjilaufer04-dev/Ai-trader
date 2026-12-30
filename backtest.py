@@ -498,7 +498,11 @@ def main():
     ap.add_argument("--older", type=int, default=0,
                     help="with --tune: also load this many OLDER days and require new settings not worse there")
     ap.add_argument("--inverse", action="store_true", help="test the 'do the opposite' idea")
+    ap.add_argument("--one-off", action="store_true",
+                    help="report only: write the dated report but never latest.json (so it can't clash with the nightly)")
     a = ap.parse_args()
+    if a.one_off:
+        a.adopt = False
 
     base = current_cfg()
     n_older = a.older if a.tune else 0
@@ -659,7 +663,8 @@ def main():
     os.makedirs(REPORT_DIR, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
     open(os.path.join(REPORT_DIR, f"{stamp}.md"), "w").write("\n".join(lines) + "\n")
-    json.dump(res, open(os.path.join(REPORT_DIR, "latest.json"), "w"), indent=1, default=str)
+    if not a.one_off:
+        json.dump(res, open(os.path.join(REPORT_DIR, "latest.json"), "w"), indent=1, default=str)
     print("\n".join(lines))
 
 

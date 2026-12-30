@@ -331,3 +331,13 @@ def test_flat_at_min_closes_trades_by_that_minute():
     assert any(t["why"] == "handover" for t in trades) or not any(
         t["why"] == "eod" for t in bt.simulate(bars, days, cfg))
     assert "flat_at_min" not in bt.sc.CFG   # never on in live
+
+
+def test_one_off_backtest_never_writes_latest_or_adopts():
+    """12-30: a one-off (other symbols / long window) clashed with the nightly on latest.json.
+    One-offs must be report-only: no latest.json, no adoption, no setups re-run."""
+    import pathlib
+    src = pathlib.Path(__file__).with_name("backtest.py").read_text()
+    assert '"--one-off"' in src and "if not a.one_off:" in src and "a.adopt = False" in src
+    wf = pathlib.Path(__file__).with_name(".github").joinpath("workflows", "backtest.yml").read_text()
+    assert 'ONEOFF="--one-off"' in wf and "$ADOPT $ONEOFF" in wf and 'if [ -z "$ONEOFF" ]; then python setups.py' in wf

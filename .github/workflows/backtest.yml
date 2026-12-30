@@ -60,6 +60,10 @@ jobs:
           if [ "${{ inputs.adopt }}" = "false" ]; then ADOPT=""; fi
           # a symbol-list experiment is report-only: it must never change the live settings
           if [ -n "${{ inputs.symbols }}" ]; then ADOPT=""; fi
+          # one-off checks (other symbols / longer window) never write latest.json or re-run setups:
+          # on 12-30 a one-off queued behind the nightly clashed on latest.json and its report was lost
+          ONEOFF=""
+          if [ -n "${{ inputs.symbols }}" ] || [ "${{ inputs.older || '60' }}" != "60" ]; then ONEOFF="--one-off"; fi
           if [ "${{ inputs.walkforward }}" = "true" ]; then
             python walkforward.py --days $(( ${{ inputs.days || '60' }} + ${{ inputs.older || '60' }} ))
           elif [ "${{ inputs.setups }}" = "true" ]; then
@@ -67,9 +71,9 @@ jobs:
           elif [ "${{ inputs.inverse }}" = "true" ]; then
             python backtest.py --days ${{ inputs.days || '30' }} --inverse
           else
-            python backtest.py --days ${{ inputs.days || '60' }} --tune --older ${{ inputs.older || '60' }} $ADOPT
+            python backtest.py --days ${{ inputs.days || '60' }} --tune --older ${{ inputs.older || '60' }} $ADOPT $ONEOFF
             # also re-test the alternative trading styles every night (report only)
-            python setups.py --days ${{ inputs.days || '60' }} --older 60 || true
+            if [ -z "$ONEOFF" ]; then python setups.py --days ${{ inputs.days || '60' }} --older 60 || true; fi
           fi
       - name: Save results
         if: always()
