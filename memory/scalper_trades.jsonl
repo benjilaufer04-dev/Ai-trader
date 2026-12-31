@@ -105,3 +105,7 @@
 {"ts": "2026-12-29T18:40:52+00:00", "symbol": "SOXS", "side": "sell", "qty": 1316, "entry": 37.647462, "exit": 38.07, "pnl": 556.06, "reason": "run time limit - handing over flat"}
 {"ts": "2026-12-30T15:30:10+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1281, "entry": 39.08, "signal_volume_x": 2.98}
 {"ts": "2026-12-30T18:40:51+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1281, "entry": 39.08, "exit": 40.13, "pnl": 1345.05, "reason": "run time limit - handing over flat"}
+{"ts": "2026-12-31T15:19:06+00:00", "symbol": "SQQQ", "side": "buy", "qty": 1239, "entry": 40.92, "signal_volume_x": 2.13}
+{"ts": "2026-12-31T15:24:11+00:00", "symbol": "SOXS", "side": "buy", "qty": 1233, "entry": 41.31, "signal_volume_x": 5.88}
+{"ts": "2026-12-31T18:40:55+00:00", "symbol": "SQQQ", "side": "sell", "qty": 1239, "entry": 40.92, "exit": 41.85, "pnl": 1152.27, "reason": "run time limit - handing over flat"}
+{"ts": "2026-12-31T18:40:57+00:00", "symbol": "SOXS", "side": "sell", "qty": 1233, "entry": 41.31, "exit": 42.36, "pnl": 1294.65, "reason": "run time limit - handing over flat"}
